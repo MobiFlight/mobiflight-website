@@ -13,7 +13,7 @@ const heroImage =
 
 <Default
   title="Download MobiFlight — It's Free."
-  description="Download the latest version of MobiFlight. Free. Open source. No strings attached. Always."
+  description="Download MobiFlight for free: connect Arduino and Raspberry Pi Pico boards and cockpit panels to MSFS 2024, MSFS 2020, X-Plane 12 and Prepar3D."
 >
   <Hero
     headline="Download MobiFlight — It's Free."
@@ -49,6 +49,56 @@ const heroImage =
           All Releases on GitHub
         </Button>
       </div>
+    </section>
+  </Container>
+
+  <!-- Supported simulators and requirements -->
+  <Container>
+    <section class="py-8 border-t grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Works with your simulator</h2>
+        <ul class="list-disc pl-6 flex flex-col gap-1 text-lg">
+          <li>Microsoft Flight Simulator 2024 (MSFS 2024)</li>
+          <li>Microsoft Flight Simulator 2020 (MSFS 2020)</li>
+          <li>X-Plane 12 and X-Plane 11</li>
+          <li>Prepar3D (with the free version of FSUIPC6)</li>
+        </ul>
+        <p class="mt-4 text-muted-foreground">
+          Older simulators work too: FSX (with FSUIPC4), FS2004 (with FSUIPC3), and X-Plane 9 and 10.
+          <a href="https://docs.mobiflight.com/features/supported-simulators/" class="text-primary underline">Supported simulators</a>
+        </p>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold mb-4">What you need</h2>
+        <ul class="list-disc pl-6 flex flex-col gap-1 text-lg">
+          <li>A Windows PC with your flight simulator</li>
+          <li>
+            A supported board, such as an Arduino Mega, Nano or Pro Micro, or a Raspberry Pi Pico
+            (<a href="https://docs.mobiflight.com/boards/" class="text-primary underline">supported boards</a>)
+          </li>
+          <li>
+            Or a MobiFlight-ready panel or controller, for example from our
+            <a href="https://shop.mobiflight.com/partner-products" class="text-primary underline">partners</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </Container>
+
+  <!-- Installation -->
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-4">Install MobiFlight in four steps</h2>
+      <ol class="list-decimal pl-6 flex flex-col gap-2 text-lg">
+        <li>Close your flight simulator. For MSFS 2020 and 2024 this matters: the installer adds the MobiFlight WASM module to the simulator.</li>
+        <li>Download the installer above and run it. MobiFlight starts automatically when the installation is done.</li>
+        <li>Connect your board. When MobiFlight asks, install the MobiFlight firmware on it.</li>
+        <li>Create a project and add your first switch or LED, then press Run and start your simulator.</li>
+      </ol>
+      <p class="mt-4">
+        New to MobiFlight? The <a href="https://docs.mobiflight.com/getting-started/" class="text-primary underline">getting started guide</a> walks you through
+        your first project: a parking brake switch with an indicator LED.
+      </p>
     </section>
   </Container>
 
@@ -89,6 +139,43 @@ const heroImage =
           title="Latest release review video"
           class="h-full w-full"
         />
+      </div>
+    </section>
+  </Container>
+
+  <!-- FAQ -->
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="flex flex-col gap-3">
+        <details class="border rounded-lg p-4 group">
+          <summary class="font-semibold text-lg cursor-pointer">Is MobiFlight really free?</summary>
+          <p class="mt-2">Yes. MobiFlight is free, open-source software under the MIT license. It's developed by a small team and community and funded by sponsors, club members and donations.</p>
+        </details>
+        <details class="border rounded-lg p-4 group">
+          <summary class="font-semibold text-lg cursor-pointer">Does MobiFlight run on Mac or Linux?</summary>
+          <p class="mt-2">No. MobiFlight is a Windows application.</p>
+        </details>
+        <details class="border rounded-lg p-4 group">
+          <summary class="font-semibold text-lg cursor-pointer">Do I need to know how to program?</summary>
+          <p class="mt-2">No. You configure everything in the MobiFlight app: pick a board, add devices such as switches, LEDs, displays or motors, and choose what they do in the simulator. Ready-made presets for many aircraft are available on <a href="https://hubhop.mobiflight.com" class="text-primary underline">HubHop</a>.</p>
+        </details>
+        <details class="border rounded-lg p-4 group">
+          <summary class="font-semibold text-lg cursor-pointer">Which version should I download?</summary>
+          <p class="mt-2">The latest release above is the stable version and the right choice for most people. To try new features early, you can <a href="https://docs.mobiflight.com/guides/joining-the-beta-program/" class="text-primary underline">join the beta program</a> from the MobiFlight settings. Older versions are on GitHub.</p>
+        </details>
+        <details class="border rounded-lg p-4 group">
+          <summary class="font-semibold text-lg cursor-pointer">How do I update MobiFlight?</summary>
+          <p class="mt-2">MobiFlight lets you know when a new version is available and installs it for you. You can also download the latest installer from this page at any time.</p>
+        </details>
+        <details class="border rounded-lg p-4 group">
+          <summary class="font-semibold text-lg cursor-pointer">MobiFlight shows “Waiting for WASM Module”. What now?</summary>
+          <p class="mt-2">In MSFS 2020 and 2024, MobiFlight uses a WASM module inside the simulator. Usually <a href="https://docs.mobiflight.com/guides/wasm-module/" class="text-primary underline">reinstalling or enabling the module</a> fixes it.</p>
+        </details>
+        <details class="border rounded-lg p-4 group">
+          <summary class="font-semibold text-lg cursor-pointer">Where can I get help?</summary>
+          <p class="mt-2">Start with the <a href="https://docs.mobiflight.com" class="text-primary underline">documentation</a> and its <a href="https://docs.mobiflight.com/troubleshooting/" class="text-primary underline">troubleshooting</a> section. For anything else, ask the community on <a href="https://mobiflight.com/discord" class="text-primary underline">Discord</a>.</p>
+        </details>
       </div>
     </section>
   </Container>
