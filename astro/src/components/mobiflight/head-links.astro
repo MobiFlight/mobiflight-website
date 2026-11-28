@@ -1,0 +1,23 @@
+---
+// Canonical URL and icons, shared by all layouts.
+// The canonical URL always points to https://mobiflight.com (Astro `site`), also on preview sites,
+// and uses the trailing-slash form the site is served under.
+let path = Astro.url.pathname
+if (!path.endsWith("/") && !path.split("/").pop()?.includes(".")) path += "/"
+
+// the 404 page is served for any unknown URL, so it has no canonical URL
+const isNotFound = path === "/404/"
+const canonical = new URL(path, Astro.site).href
+---
+
+{
+  !isNotFound && (
+    <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:url" content={canonical} />
+    </>
+  )
+}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="16x16" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
