@@ -8,6 +8,7 @@ import {
 } from "@/components/starwind/card"
 import { Button } from "@/components/starwind/button"
 import LinkWrap from "@/components/mobiflight/link-wrap.astro"
+import { relFor } from "@/lib/links"
 
 export interface NewsItem {
   date: string
@@ -31,6 +32,8 @@ interface Props {
 }
 
 const { item, baseUrl } = Astro.props
+// partner deals carry a referral code and must be marked as sponsored
+const rel = relFor(item.action?.url)
 ---
 
 <Card>
@@ -40,7 +43,7 @@ const { item, baseUrl } = Astro.props
   </CardHeader>
   <CardContent class="flex flex-col gap-4">
     { item.media && (
-      <LinkWrap link={item.action?.url}>
+      <LinkWrap link={item.action?.url} rel={rel}>
         <img class="w-full object-cover h-80" src={`${baseUrl ?? ""}${item.media.src}`} alt={item.media.alt} />
       </LinkWrap>
     )}
@@ -48,7 +51,7 @@ const { item, baseUrl } = Astro.props
       {item.content.map((line) => <p>{line}</p>)}
     </CardDescription>
     {item.action && (
-      <Button href={item.action.url} variant="primary">
+      <Button href={item.action.url} rel={rel} variant="primary">
         {item.action.title}
       </Button>
     )}
