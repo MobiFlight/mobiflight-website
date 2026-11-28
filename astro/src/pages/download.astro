@@ -6,6 +6,35 @@ import Button from "@/components/starwind/button/Button.astro"
 import IconDownload from "@/components/mobiflight/icons/icon-download.astro"
 import IconGithub from "@/components/mobiflight/icons/icon-github.astro"
 import YoutubeVideo from "@/components/mobiflight/youtube-video.astro"
+import StructuredData from "@/components/mobiflight/structured-data.astro"
+import { fetchLatestRelease } from "@/lib/latest-release"
+import { organizationRef } from "@/lib/organization"
+
+// Latest stable release at build time, so the page and its structured data are
+// current even without JavaScript. The script below updates it again in the browser.
+const fallbackRelease = { version: "v11.3.1", releaseDate: "October 6th, 2026" }
+const release = await fetchLatestRelease()
+  .then((latest) => latest ?? fallbackRelease)
+  .catch((error) => {
+    console.warn(`Using fallback release info: ${error}`)
+    return fallbackRelease
+  })
+
+const softwareApplication = {
+  "@type": "SoftwareApplication",
+  name: "MobiFlight",
+  description:
+    "Free, open-source software that connects Arduino and Raspberry Pi Pico boards to your flight simulator to build your own home cockpit.",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Windows",
+  softwareVersion: release.version.replace(/^v/, ""),
+  downloadUrl: "https://github.com/MobiFlight/MobiFlight-Connector/releases/latest",
+  license: "https://opensource.org/licenses/MIT",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  publisher: organizationRef,
+  url: "https://mobiflight.com/download/",
+}
 
 const heroImage =
   "https://shop.mobiflight.com/wp-content/uploads/2026/02/homepage-mcp.jpg"
@@ -15,6 +44,7 @@ const heroImage =
   title="Download MobiFlight — It's Free."
   description="Download the latest version of MobiFlight. Free. Open source. No strings attached. Always."
 >
+  <StructuredData slot="head" data={softwareApplication} />
   <Hero
     headline="Download MobiFlight — It's Free."
     tagline="Free. Open source. No strings attached. Always."
@@ -26,8 +56,8 @@ const heroImage =
     <section class="py-8">
       <h2 class="text-3xl font-bold mb-2">Latest Release</h2>
       <p class="text-muted-foreground mb-4">
-        Version <strong data-latest-release-version>v11.3.1</strong> &mdash;
-        Released <span data-latest-release-date>October 6th, 2026</span>
+        Version <strong data-latest-release-version>{release.version}</strong> &mdash;
+        Released <span data-latest-release-date>{release.releaseDate}</span>
       </p>
       <div class="flex flex-wrap gap-4">
         <Button

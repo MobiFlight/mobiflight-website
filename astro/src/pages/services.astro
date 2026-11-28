@@ -3,6 +3,33 @@ import Default from "../layouts/default.astro"
 import Hero from "@/components/mobiflight/hero.astro"
 import Container from "@/components/mobiflight/container.astro"
 import heroImage from "@/images/hero-services.jpg"
+import StructuredData from "@/components/mobiflight/structured-data.astro"
+import { organization } from "@/lib/organization"
+
+// keep in sync with the services described on this page
+const services = [
+  {
+    name: "MobiFlight integration for hardware vendors",
+    description:
+      "We analyze your hardware's interface, develop the MobiFlight device definition, test firmware integration and help you get your flight sim panels MobiFlight-ready.",
+  },
+  {
+    name: "Flight sim controller development consulting",
+    description:
+      "For startups and entrepreneurs developing new flight sim hardware: we consult on architecture and help integrate MobiFlight support into your controller.",
+  },
+  {
+    name: "Home cockpit build consulting",
+    description:
+      "Direct help from the MobiFlight team to plan your home cockpit setup and solve configuration problems.",
+  },
+].map((service) => ({
+  "@type": "Service",
+  ...service,
+  provider: organization,
+  areaServed: "Worldwide",
+  url: "https://mobiflight.com/services/",
+}))
 ---
 
 <Default
@@ -10,6 +37,7 @@ import heroImage from "@/images/hero-services.jpg"
   description="Get your hardware MobiFlight-ready, bring your controller concept to life, or get help with your home cockpit from the team behind MobiFlight."
   image={heroImage.src}
 >
+  <StructuredData slot="head" data={services} />
   <Hero
     headline="MobiFlight for Professionals"
     tagline="Take your hardware or business to the next level with the team behind MobiFlight."

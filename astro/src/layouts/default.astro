@@ -55,6 +55,7 @@ import HeadLinks from "@/components/mobiflight/head-links.astro"
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <HeadLinks />
+    <slot name="head" />
     <NewsletterPopup />
   </head>
   <body class={`flex flex-col overflow-x-hidden ${className}`}>
