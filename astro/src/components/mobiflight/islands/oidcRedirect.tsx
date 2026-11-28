@@ -18,7 +18,7 @@ export default function OidcRedirect() {
         const returnTo =
           typeof state.returnTo === "string" && state.returnTo.length > 0
             ? state.returnTo
-            : "/roadmap";
+            : "/roadmap/";
 
         const itemId =
           typeof state.itemId === "string" && state.itemId.length > 0
@@ -38,7 +38,7 @@ export default function OidcRedirect() {
       } catch (error) {
         console.error("OIDC callback failed:", error);
         setMessage("Login failed. Redirecting…");
-        window.location.replace("/roadmap?auth=error");
+        window.location.replace("/roadmap/?auth=error");
       }
     })();
   }, []);

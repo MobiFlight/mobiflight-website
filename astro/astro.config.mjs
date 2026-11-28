@@ -11,6 +11,8 @@ const notInSitemap = ["/download/thank-you/", "/newsletter/thank-you/", "/auth/"
 // https://astro.build/config
 export default defineConfig({
   site: "https://mobiflight.com",
+  // Pages are served as /page/ (Azure redirects /page to /page/), so link to them that way
+  trailingSlash: "always",
 
   vite: {
       plugins: [tailwindcss()],
