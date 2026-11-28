@@ -1,20 +1,39 @@
 {
   "community": [
     {
-      "date": "2026-11-19",
-      "title": "Black Friday Angebote!",
+      "date": "2026-11-27",
+      "title": "¡La preventa ha comenzado!",
       "content": [
-        "MOZA bietet BIS ZU 13% RABATT auf ihre Flight-Sim-Produkte!",
-        "Gönn dir Force-Feedback für dein Setup!"
+        "¡El nuevo panel A118 PFD/ND Dual-Display ya está disponible para preventa!",
+        "¡Ahorra con el precio Early Bird de 70 USD!"
+      ],
+      "media": {
+        "type": "image",
+        "src": "media/261128/rowsfire-preorder-a118.jpg",
+        "alt": "Miniatura de la preventa del panel A118 PFD/ND Dual-Display"
+      },
+      "tags": ["shop", "promo"],
+      "action": {
+        "title": "¡Pre-ordena ahora!",
+        "url": "https://rowsfire.com/products/rowsfire-a115-1-1-scale-fpd-nd-panel?ref=qkxijpvj"
+      },
+      "expires": "2026-12-02"
+    },
+    {
+      "date": "2026-11-19",
+      "title": "¡Ofertas de Black Friday!",
+      "content": [
+        "¡MOZA ofrece HASTA un 13% de DESCUENTO en sus productos de simulación de vuelo!",
+        "¡Disfruta de Force-Feedback para tu configuración!"
       ],
       "media": {
         "type": "image",
         "src": "media/261119/moza-blackfriday.jpg",
-        "alt": "Thumbnail for the MOZA Black Friday deal"
+        "alt": "Miniatura de la oferta de Black Friday de MOZA"
       },
       "tags": ["shop", "promo"],
       "action": {
-        "title": "Jetzt sparen!",
+        "title": "¡Ahorra ahora!",
         "url": "https://mozaracing.com/pages/black-friday-2026?ref=MOBIFLIGHT"
       },
       "expires": "2026-12-01"
