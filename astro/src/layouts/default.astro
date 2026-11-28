@@ -7,6 +7,8 @@ interface Props {
   description?: string
   // preview image for shared links, a URL or a path relative to the site
   image?: string
+  // keep the page out of search results (thank-you pages, auth callbacks, 404)
+  noindex?: boolean
   class?: string
 }
 
@@ -19,6 +21,7 @@ const {
   title,
   description = defaultDescription,
   image = defaultImage,
+  noindex = false,
   class: className,
 } = Astro.props
 
@@ -48,6 +51,7 @@ import HeadLinks from "@/components/mobiflight/head-links.astro"
     />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MobiFlight" />
     <meta property="og:title" content={title} />
