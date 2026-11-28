@@ -1,6 +1,25 @@
 {
   "community": [
     {
+      "date": "2026-11-27",
+      "title": "Pre-order hat begonnen!",
+      "content": [
+        "Das neue A118 PFD/ND Dual-Display Panel ist jetzt zur Vorbestellung verfügbar!",
+        "Spare mit dem 70 USD Early Bird Preis!"
+      ],
+      "media": {
+        "type": "image",
+        "src": "media/261128/rowsfire-preorder-a118.jpg",
+        "alt": "Thumbnail für das A118 PFD/ND Dual-Display Panel Vorbestellung"
+      },
+      "tags": ["shop", "promo"],
+      "action": {
+        "title": "Jetzt vorbestellen!",
+        "url": "https://rowsfire.com/products/rowsfire-a115-1-1-scale-fpd-nd-panel?ref=qkxijpvj"
+      },
+      "expires": "2026-12-02"
+    },
+    {
       "date": "2026-11-19",
       "title": "Black Friday Angebote!",
       "content": [
