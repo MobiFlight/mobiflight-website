@@ -1,0 +1,37 @@
+---
+import Default from "@/layouts/default.astro"
+import Container from "@/components/mobiflight/container.astro"
+import feed from "@/../public/feed/en/feed.json"
+import type { NewsItem } from "@/components/mobiflight/news/news-card.astro"
+import { hasNewsPage, newsUrl } from "@/lib/news-pages"
+
+const items = (feed.community as NewsItem[])
+  .filter(hasNewsPage)
+  .toSorted((a, b) => b.date.localeCompare(a.date))
+---
+
+<Default
+  title="MobiFlight News — Releases, Tutorials and Community Highlights"
+  description="News from the MobiFlight project: new releases and release videos, tutorials, events, partnerships and community highlights."
+>
+  <Container>
+    <section class="py-10 flex flex-col gap-6">
+      <h1 class="text-4xl font-bold">News</h1>
+      <p class="text-muted-foreground max-w-3xl">
+        Releases, tutorials, events and community highlights from the MobiFlight project.
+        Want them in your inbox? <a href="/newsletter/" class="text-primary underline">Subscribe to the newsletter</a>.
+      </p>
+      <ul class="flex flex-col divide-y border-y">
+        {
+          items.map((item) => (
+            <li class="py-4 flex flex-col gap-1">
+              <time datetime={item.date} class="text-sm text-muted-foreground">{item.date}</time>
+              <a href={newsUrl(item)} class="text-xl font-semibold hover:underline">{item.title}</a>
+              <p class="text-muted-foreground">{item.content[0]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </Container>
+</Default>

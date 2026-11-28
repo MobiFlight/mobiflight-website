@@ -15,6 +15,7 @@ import type { NewsItem } from "@/components/mobiflight/news/news-card.astro"
           Latest announcements, releases, and community highlights.
         </p>
       </div>
+      <a href="/news/" class="text-primary font-semibold underline">All news &rarr;</a>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {news.community.map((entry: NewsItem) => <NewsCard item={entry} baseUrl="/feed/" />)}
