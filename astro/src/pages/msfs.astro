@@ -1,0 +1,41 @@
+---
+import SimulatorPage from "@/components/mobiflight/simulator-page.astro"
+
+const docs = "https://docs.mobiflight.com"
+---
+
+<SimulatorPage
+  title="MobiFlight for MSFS 2024 and 2020 — Home Cockpit Hardware"
+  description="Connect Arduino and Raspberry Pi Pico boards, cockpit panels and game controllers to Microsoft Flight Simulator 2024 and 2020. Free, with 20,000+ presets."
+  headline="MobiFlight for Microsoft Flight Simulator"
+  tagline="Connect your home cockpit hardware to MSFS 2024 and MSFS 2020. Free and open source."
+  versions={[
+    "Microsoft Flight Simulator 2024 (MSFS 2024)",
+    "Microsoft Flight Simulator 2020 (MSFS 2020)",
+  ]}
+  howItWorks={[
+    "MobiFlight talks to Microsoft Flight Simulator through the MobiFlight WASM module, which runs inside the simulator. The MobiFlight installer adds it for you.",
+    "Through the module, MobiFlight sends cockpit actions to the simulator, such as flipping a switch or turning a knob, and reads values back to drive your LEDs, displays, gauges and motors. In MSFS 2024 it uses the simulator's input events, which cover every cockpit interaction.",
+  ]}
+  presets="HubHop has over 20,000 presets for Microsoft Flight Simulator, covering nearly every aircraft in the simulator. Pick the preset for your aircraft and switch instead of working out the events yourself. MSFS 2024 presets are listed under each aircraft with “(2024)” after its name."
+  setupSteps={[
+    "Close Microsoft Flight Simulator.",
+    "Download and install MobiFlight. The installer adds the WASM module to the simulator.",
+    "In MSFS 2024, check that the MobiFlight module is enabled in Marketplace → My Library.",
+    "Connect your board, panel or controller, and create a project in MobiFlight.",
+    "Add input and output configurations using the HubHop presets for your aircraft.",
+    "Start the simulator, load a flight and press Run in MobiFlight.",
+  ]}
+  guides={[
+    { text: "Getting started: parking brake switch and LED", href: `${docs}/getting-started/` },
+    { text: "Finding input events in MSFS 2024", href: `${docs}/guides/input-events-2024/` },
+    { text: "Finding input events in MSFS 2020", href: `${docs}/guides/input-events-2020/` },
+    { text: "Enabling the WASM module in MSFS 2024", href: `${docs}/guides/wasm-module/enable-in-msfs2024/` },
+    { text: "Solving WASM module problems", href: `${docs}/guides/wasm-module/` },
+  ]}
+  related={[
+    { text: "MobiFlight for X-Plane", href: "/x-plane/" },
+    { text: "Supported simulators", href: `${docs}/features/supported-simulators/` },
+    { text: "Get help", href: "/support/" },
+  ]}
+/>
