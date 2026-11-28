@@ -1,0 +1,153 @@
+---
+import Default from "@/layouts/default.astro"
+import Hero from "@/components/mobiflight/hero.astro"
+import Container from "@/components/mobiflight/container.astro"
+import IconDownload from "@/components/mobiflight/icons/icon-download.astro"
+import IconDocs from "@/components/mobiflight/icons/icon-docs.astro"
+import heroImage from "@/images/hero-features.jpg"
+import {
+  boards,
+  devices,
+  panels,
+  gameControllers,
+  midiDevices,
+  type HardwareGroup,
+} from "@/data/supported-hardware"
+
+const docs = "https://docs.mobiflight.com"
+
+const groupSections: { id: string; title: string; intro: string; groups: HardwareGroup[]; docsLink?: string }[] = [
+  {
+    id: "panels",
+    title: "Ready-made cockpit panels",
+    intro: "These panels run the MobiFlight firmware and show up in MobiFlight with all their switches, encoders and displays ready to configure.",
+    groups: panels,
+  },
+  {
+    id: "game-controllers",
+    title: "Game controllers",
+    intro: "MobiFlight works with any joystick, yoke, throttle quadrant or other device that shows up in Windows as a USB game controller, with no extra drivers. For these popular devices, MobiFlight shows proper button names and, where the device has them, drives its LEDs and displays.",
+    groups: gameControllers,
+    docsLink: `${docs}/game-controllers/`,
+  },
+  {
+    id: "midi",
+    title: "MIDI controllers",
+    intro: "Knobs, faders and pads make great cockpit controls. These MIDI controllers work out of the box; others can be added with a configuration file.",
+    groups: midiDevices,
+    docsLink: `${docs}/midi-devices/`,
+  },
+]
+---
+
+<Default
+  title="Supported Hardware — Boards, Panels and Controllers That Work with MobiFlight"
+  description="Arduino and Raspberry Pi Pico boards, ready-made cockpit panels, and game and MIDI controllers from VKB, WinWing, WingFlex, Honeycomb, MOZA and more that work with MobiFlight."
+  image={heroImage.src}
+>
+  <Hero
+    headline="Hardware that works with MobiFlight"
+    tagline="Build your own panels, plug in ready-made ones, or bring the controllers you already have."
+    ctas={[
+      { icon: IconDownload, text: "Download Free", link: "/download/", variant: "primary" },
+      { icon: IconDocs, text: "Boards in the docs", link: `${docs}/boards/`, variant: "outline" },
+    ]}
+    imageSrc={heroImage.src}
+  />
+
+  <!-- Overview -->
+  <Container>
+    <section class="py-8">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="#boards" class="text-primary underline">DIY boards and devices</a></li>
+        {groupSections.map((s) => (
+          <li><a href={`#${s.id}`} class="text-primary underline">{s.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  </Container>
+
+  <!-- DIY boards -->
+  <Container>
+    <section id="boards" class="py-8 border-t scroll-mt-20 grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-bold mb-2">Build your own: boards</h2>
+        <p class="text-muted-foreground mb-4">
+          MobiFlight installs its firmware on these boards for you. Then you add your devices
+          in the app, with no programming.
+        </p>
+        <ul class="list-disc pl-6 flex flex-col gap-1">
+          {
+            boards.map((board) => (
+              <li>
+                <a href={board.docs} class="text-primary underline">{board.name}</a>
+                {board.note && <span class="text-muted-foreground"> {board.note}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold mb-2">…and the devices you wire to them</h2>
+        <p class="text-muted-foreground mb-4">
+          Each device type has a wiring and configuration guide in the docs.
+        </p>
+        <ul class="list-disc pl-6 grid grid-cols-1 sm:grid-cols-2 gap-1">
+          {devices.map((device) => <li>{device}</li>)}
+        </ul>
+        <a href={`${docs}/devices/`} class="inline-block mt-4 text-primary font-semibold underline">
+          All devices in the docs &rarr;
+        </a>
+      </div>
+    </section>
+  </Container>
+
+  {
+    groupSections.map((section) => (
+      <Container>
+        <section id={section.id} class="py-8 border-t scroll-mt-20">
+          <h2 class="text-3xl font-bold mb-2">{section.title}</h2>
+          <p class="text-muted-foreground mb-6 max-w-3xl">{section.intro}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {section.groups.map((group) => (
+              <article class="rounded-xl border p-5 flex flex-col gap-2">
+                <h3 class="font-semibold text-lg">
+                  {group.website ? (
+                    <a href={group.website} target="_blank" rel="sponsored noopener" class="hover:underline">
+                      {group.vendor}
+                    </a>
+                  ) : (
+                    group.vendor
+                  )}
+                </h3>
+                <ul class="list-disc pl-5 text-sm text-muted-foreground flex flex-col gap-1">
+                  {group.products.map((product) => <li>{product}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          {section.docsLink && (
+            <a href={section.docsLink} class="inline-block mt-4 text-primary font-semibold underline">
+              More in the docs &rarr;
+            </a>
+          )}
+        </section>
+      </Container>
+    ))
+  }
+
+  <!-- Missing something -->
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-2">Is your hardware missing?</h2>
+      <p class="text-muted-foreground mb-4 max-w-3xl">
+        Ask the community whether someone already uses it with MobiFlight. If you make flight sim
+        hardware, we can help you make it MobiFlight-ready.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="https://mobiflight.com/discord" class="text-primary font-semibold underline">Ask on Discord &rarr;</a>
+        <a href="/services/" class="text-primary font-semibold underline">Services for hardware makers &rarr;</a>
+      </div>
+    </section>
+  </Container>
+</Default>
