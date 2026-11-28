@@ -1,0 +1,161 @@
+---
+import Default from "@/layouts/default.astro"
+import Hero from "@/components/mobiflight/hero.astro"
+import Container from "@/components/mobiflight/container.astro"
+import IconHeartDollar from "@/components/mobiflight/icons/icon-heart-dollar.astro"
+import IconUsersGroup from "@/components/mobiflight/icons/icon-users-group.astro"
+import heroImage from "@/images/hero-project.jpg"
+
+const clubSignupUrl =
+  import.meta.env.PUBLIC_CLUB_SIGNUP_URL || "https://club.mobiflight.com/subscribe"
+const donatePaypalUrl = import.meta.env.PUBLIC_DONATE_PAYPAL_URL || "/donate"
+const githubSponsorUrl =
+  import.meta.env.PUBLIC_GITHUB_SPONSOR_URL || "https://github.com/sponsors/MobiFlight"
+const shopUrl = import.meta.env.PUBLIC_SHOP_URL || "https://shop.mobiflight.com"
+const discordUrl = "https://mobiflight.com/discord"
+
+const funding = [
+  {
+    title: "Join the MobiFlight Club",
+    text: "For 5 EUR per month you support development every month, get a voice on the roadmap, a member badge and special discounts.",
+    links: [
+      { text: "Become a member", href: clubSignupUrl },
+      { text: "Club benefits", href: "/club/" },
+    ],
+  },
+  {
+    title: "Sponsor on GitHub",
+    text: "GitHub Sponsors is the main way individuals and businesses fund MobiFlight. Business sponsors get their logo on this website and in the app.",
+    links: [{ text: "Become a sponsor", href: githubSponsorUrl }],
+  },
+  {
+    title: "Donate once",
+    text: "Prefer a one-off donation? Every amount helps keep MobiFlight free for everyone.",
+    links: [{ text: "Donate via PayPal", href: donatePaypalUrl }],
+  },
+  {
+    title: "Shop with us",
+    text: "Buy boards, components and kits in the MobiFlight shop, or partner products with exclusive discounts. Every purchase supports the project.",
+    links: [
+      { text: "MobiFlight shop", href: shopUrl },
+      { text: "Partner products", href: `${shopUrl}/partner-products` },
+    ],
+  },
+]
+
+const contributions = [
+  {
+    title: "Write code",
+    text: "Contribute to the app, the firmware libraries and the websites that power the MobiFlight ecosystem.",
+    link: { text: "MobiFlight on GitHub", href: "https://github.com/MobiFlight" },
+  },
+  {
+    title: "Report bugs",
+    text: "Documenting an issue and helping reproduce it is how problems get fixed.",
+    link: { text: "Report a bug", href: "https://github.com/MobiFlight/MobiFlight-Connector/issues" },
+  },
+  {
+    title: "Create presets on HubHop",
+    text: "Share your aircraft and controller presets, so thousands of others benefit from your work right away.",
+    link: { text: "HubHop", href: "https://hubhop.mobiflight.com" },
+  },
+  {
+    title: "Suggest new features",
+    text: "Great ideas come from real users. See what's planned and tell us what you need.",
+    link: { text: "Roadmap", href: "/roadmap/" },
+  },
+  {
+    title: "Help others on Discord",
+    text: "Answer questions, share your experience and welcome newcomers.",
+    link: { text: "Join Discord", href: discordUrl },
+  },
+  {
+    title: "Share your project",
+    text: "Build logs, 3D models, wiring plans and best practices inspire others and move the hobby forward.",
+    link: { text: "Show it on Discord", href: discordUrl },
+  },
+]
+---
+
+<Default
+  title="Contribute to MobiFlight — Fund, Sponsor and Help the Project"
+  description="MobiFlight is free and open source. Help keep it that way: join the MobiFlight Club, sponsor on GitHub, donate, shop with us, or contribute code, presets and help."
+  image={heroImage.src}
+>
+  <Hero
+    headline="Keep MobiFlight flying"
+    tagline="MobiFlight is free and open source. Here's how you can help keep it that way."
+    ctas={[
+      { icon: IconHeartDollar, text: "Fund the project", link: "#fund", variant: "primary" },
+      { icon: IconUsersGroup, text: "Get involved", link: "#get-involved", variant: "outline" },
+    ]}
+    imageSrc={heroImage.src}
+  />
+
+  <!-- Funding -->
+  <Container>
+    <section id="fund" class="py-8 scroll-mt-20">
+      <h2 class="text-3xl font-bold mb-2">Fund the project</h2>
+      <p class="text-muted-foreground mb-6 max-w-3xl">
+        MobiFlight is built by a small team and a big community. Your support lets the team
+        spend more time on MobiFlight and keeps it free for everyone.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {
+          funding.map((item) => (
+            <article class="rounded-xl border p-5 bg-muted/20 flex flex-col gap-2">
+              <h3 class="font-semibold text-xl">{item.title}</h3>
+              <p class="text-muted-foreground">{item.text}</p>
+              <div class="flex flex-wrap gap-4 mt-auto pt-2">
+                {item.links.map((l) => (
+                  <a href={l.href} class="text-primary font-semibold underline">
+                    {l.text} &rarr;
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </Container>
+
+  <!-- Contributing time -->
+  <Container>
+    <section id="get-involved" class="py-8 border-t scroll-mt-20">
+      <h2 class="text-3xl font-bold mb-2">Get involved</h2>
+      <p class="text-muted-foreground mb-6 max-w-3xl">
+        Open source is powered by people, and there's no single right way to contribute.
+        Every contribution moves the project forward.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {
+          contributions.map((item) => (
+            <article class="rounded-xl border p-5 flex flex-col gap-2">
+              <h3 class="font-semibold text-lg">{item.title}</h3>
+              <p class="text-muted-foreground text-sm">{item.text}</p>
+              <a href={item.link.href} class="text-primary font-semibold underline mt-auto">
+                {item.link.text} &rarr;
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </Container>
+
+  <!-- Companies -->
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-2">Are you a company?</h2>
+      <p class="text-muted-foreground mb-4 max-w-3xl">
+        Become a business sponsor and reach thousands of cockpit builders, or work with the
+        MobiFlight team to make your hardware MobiFlight-ready.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href={githubSponsorUrl} class="text-primary font-semibold underline">Business sponsorship &rarr;</a>
+        <a href="/services/" class="text-primary font-semibold underline">Professional services &rarr;</a>
+      </div>
+    </section>
+  </Container>
+</Default>
