@@ -1,6 +1,7 @@
 ---
 layout: "@/layouts/default-md.astro"
 title: "MobiFlight - Privacy Policy"
+description: "How mobiflight.com handles your data: cookies, Google Analytics, the MailerLite newsletter and your rights under the GDPR."
 ---
 # Privacy Policy
 

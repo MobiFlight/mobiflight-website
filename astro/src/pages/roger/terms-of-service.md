@@ -1,6 +1,7 @@
 ---
 layout: "@/layouts/default-md.astro"
 title: "Roger, the MobiFlight Assistant - Terms of Service"
+description: "Terms of service for Roger, the automated MobiFlight assistant on our Discord server."
 ---
 # Terms of Service – Roger, the MobiFlight Assistant
 
