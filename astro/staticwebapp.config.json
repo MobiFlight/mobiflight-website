@@ -219,6 +219,241 @@
       "route": "/en/tutorials/community-guides/expression-syntax-guide.html",
       "redirect": "https://docs.mobiflight.com/guides/modifying-values-with-ncalc/",
       "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/faq.html",
+      "redirect": "https://docs.mobiflight.com/troubleshooting/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/firmware.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/module.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/software.html",
+      "redirect": "https://docs.mobiflight.com/getting-started/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/supported-hardware.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/community-feedback-program.html",
+      "redirect": "https://docs.mobiflight.com/guides/joining-the-beta-program/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/aircraft-guides.html",
+      "redirect": "https://docs.mobiflight.com/guides/finding-creating-profiles/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/aircraft-guides/*",
+      "redirect": "https://docs.mobiflight.com/guides/finding-creating-profiles/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides/easy-driver-tutorial.html",
+      "redirect": "https://docs.mobiflight.com/devices/stepper-motor/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides/working-with-digital-values.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides/youtube-video-tutorials.html",
+      "redirect": "https://www.youtube.com/@mobiflight",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/led-parking-brake.html",
+      "redirect": "https://docs.mobiflight.com/devices/led/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/switch-parking-brake.html",
+      "redirect": "https://docs.mobiflight.com/devices/button-switch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/servo-motor-flaps-gauge.html",
+      "redirect": "https://docs.mobiflight.com/devices/servo/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/seven-segment-display.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/download/thank-you.html",
+      "redirect": "/download/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/privacy.html",
+      "redirect": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/signup.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/new-signup.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/activation-confirmation.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/registration-confirmation.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/download.html",
+      "redirect": "/download/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/impressum.html",
+      "redirect": "/imprint/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/datenschutz.html",
+      "redirect": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/faq.html",
+      "redirect": "https://docs.mobiflight.com/troubleshooting/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/firmware-update.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/dokumentation/module.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/dokumentation/software.html",
+      "redirect": "https://docs.mobiflight.com/getting-started/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/community-guides.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/community-guides/digitale-zahlen.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/7-segment-anzeige.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/led-parkbremse.html",
+      "redirect": "https://docs.mobiflight.com/devices/led/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/schalter-parkbremse.html",
+      "redirect": "https://docs.mobiflight.com/devices/button-switch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/servo-motor-fuer-flaps-anzeige.html",
+      "redirect": "https://docs.mobiflight.com/devices/servo/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/videos.html",
+      "redirect": "https://www.youtube.com/@mobiflight",
+      "statusCode": 301
+    },
+    {
+      "route": "/download.html",
+      "redirect": "/download/",
+      "statusCode": 301
+    },
+    {
+      "route": "/devices.html",
+      "redirect": "https://docs.mobiflight.com/devices/",
+      "statusCode": 301
+    },
+    {
+      "route": "/firmware-update.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/expression-syntax-guide.html",
+      "redirect": "https://docs.mobiflight.com/guides/modifying-values-with-ncalc/",
+      "statusCode": 301
+    },
+    {
+      "route": "/dokumentation/module.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/dokumentation/software.html",
+      "redirect": "https://docs.mobiflight.com/getting-started/",
+      "statusCode": 301
+    },
+    {
+      "route": "/tutorials/led-parkbremse.html",
+      "redirect": "https://docs.mobiflight.com/devices/led/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/*",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/*",
+      "redirect": "/",
+      "statusCode": 301
     }
   ],
   "responseOverrides": {
