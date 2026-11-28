@@ -6,93 +6,101 @@ import heroImage from "@/images/hero-services.jpg"
 import StructuredData from "@/components/mobiflight/structured-data.astro"
 import { organization } from "@/lib/organization"
 
-// keep in sync with the services described on this page
+const contactUrl = "mailto:info@mobiflight.com"
+
+// The services on this page. Also used for the structured data (schema.org Service).
 const services = [
   {
-    name: "MobiFlight integration for hardware vendors",
-    description:
-      "We analyze your hardware's interface, develop the MobiFlight device definition, test firmware integration and help you get your flight sim panels MobiFlight-ready.",
+    id: "hardware-integration",
+    name: "MobiFlight Integration for Hardware Manufacturers",
+    audience: "For hardware vendors and flight sim panel manufacturers",
+    text: "Your customers are already asking for MobiFlight compatibility. We help you get there. We analyze your hardware's interface, develop the MobiFlight device definition, test firmware integration, and publish your device to the MobiFlight ecosystem — so your customers can plug in and fly.",
+    cta: "Let's talk about your hardware",
   },
   {
-    name: "Flight sim controller development consulting",
-    description:
-      "For startups and entrepreneurs developing new flight sim hardware: we consult on architecture and help integrate MobiFlight support into your controller.",
+    id: "hardware-design",
+    name: "Flight Sim Hardware Design",
+    audience: "For startups and companies developing new flight sim hardware",
+    text: "From the first concept to a product your customers can plug in: we help you design the controls, electronics and firmware of your flight sim hardware, consult on the architecture, and build in MobiFlight support from day one — from button mapping to encoder logic to display output.",
+    cta: "Start building with us",
   },
   {
-    name: "Home cockpit build consulting",
-    description:
-      "Direct help from the MobiFlight team to plan your home cockpit setup and solve configuration problems.",
+    id: "integration-software",
+    name: "Custom Flight Simulator Integration Software",
+    audience: "For hardware makers and simulator builders who need more than a configuration",
+    text: "Some products need their own software: a dedicated integration with Microsoft Flight Simulator, X-Plane or Prepar3D, a setup tool for your customers, or a bridge between your device and the simulator. We build it with the same experience that powers MobiFlight.",
+    cta: "Tell us about your project",
   },
-].map((service) => ({
+  {
+    id: "testing-tuning",
+    name: "Force Feedback and Motion Platform Testing and Tuning",
+    audience: "For makers of force feedback controls, motion platforms and simulators",
+    text: "How realistic a control or motion system feels comes down to its parameters. We test your force feedback controls or motion platform in the simulator and tune the profiles and parameters for different aircraft types, from light trainers to airliners, so it feels right to pilots.",
+    cta: "Get your hardware tuned",
+  },
+  {
+    id: "cockpit-consulting",
+    name: "Cockpit Build Consulting",
+    audience: "For sim enthusiasts and prosumer cockpit builders",
+    text: "Whether you're building a full A320 home cockpit or wiring up your first overhead panel, our consulting service connects you directly with MobiFlight expertise. We help you plan your setup, solve configuration challenges, and get everything running smoothly.",
+    cta: "Book a consultation",
+  },
+]
+
+const structuredData = services.map((service) => ({
   "@type": "Service",
-  ...service,
+  name: service.name,
+  description: service.text,
+  audience: { "@type": "Audience", audienceType: service.audience.replace(/^For /, "") },
   provider: organization,
   areaServed: "Worldwide",
-  url: "https://mobiflight.com/services/",
+  url: `https://mobiflight.com/services/#${service.id}`,
 }))
 ---
 
 <Default
-  title="MobiFlight for Professionals — Services"
-  description="Get your hardware MobiFlight-ready, bring your controller concept to life, or get help with your home cockpit from the team behind MobiFlight."
+  title="Flight Sim Hardware Integration, Design & Tuning Services | MobiFlight"
+  description="Flight sim services from the team behind MobiFlight: hardware integration and design, custom simulator software, force feedback and motion platform tuning."
   image={heroImage.src}
 >
-  <StructuredData slot="head" data={services} />
+  <StructuredData slot="head" data={structuredData} />
   <Hero
     headline="MobiFlight for Professionals"
     tagline="Take your hardware or business to the next level with the team behind MobiFlight."
     imageSrc={heroImage.src}
   />
 
-  <!-- Service 1: Hardware Onboarding -->
+  <!-- Overview -->
   <Container>
     <section class="py-8">
-      <h2 class="text-3xl font-bold mb-2">Get Your Hardware MobiFlight-Ready</h2>
-      <p class="text-muted-foreground mb-4">For existing hardware vendors &amp; flight sim panel manufacturers</p>
-      <p class="mb-6">
-        Your customers are already asking for MobiFlight compatibility. We help you get there. We analyze your
-        hardware's interface, develop the MobiFlight device definition, test firmware integration, and publish
-        your device to the MobiFlight ecosystem — so your customers can plug in and fly.
+      <p class="text-lg mb-4 max-w-3xl">
+        The team behind MobiFlight builds, integrates and tunes flight sim hardware every day.
+        Here's how we can help you:
       </p>
-      <a href="mailto:info@mobiflight.com" class="text-primary underline font-semibold">
-        Let's talk about your hardware &rarr;
-      </a>
+      <ul class="list-disc pl-6 flex flex-col gap-1">
+        {services.map((service) => (
+          <li><a href={`#${service.id}`} class="text-primary underline">{service.name}</a></li>
+        ))}
+      </ul>
     </section>
   </Container>
 
-  <!-- Service 2: Build Controllers -->
-  <Container>
-    <section class="py-8 border-t">
-      <h2 class="text-3xl font-bold mb-2">Bring Your Controller Concept to Life</h2>
-      <p class="text-muted-foreground mb-4">For startups and entrepreneurs developing new flight sim hardware</p>
-      <p class="mb-6">
-        From button mapping to encoder logic to display output — MobiFlight provides the software foundation so
-        you can focus on hardware design. We consult on architecture, help integrate MobiFlight support from day
-        one, and support you through development and launch.
-      </p>
-      <a href="mailto:info@mobiflight.com" class="text-primary underline font-semibold">
-        Start building with us &rarr;
-      </a>
-    </section>
-  </Container>
+  {
+    services.map((service) => (
+      <Container>
+        <section id={service.id} class="py-8 border-t scroll-mt-20">
+          <h2 class="text-3xl font-bold mb-2">{service.name}</h2>
+          <p class="text-muted-foreground mb-4">{service.audience}</p>
+          <p class="mb-6">{service.text}</p>
+          <a href={contactUrl} class="text-primary underline font-semibold">
+            {service.cta} &rarr;
+          </a>
+        </section>
+      </Container>
+    ))
+  }
 
-  <!-- Service 3: Consulting & Support -->
-  <Container>
-    <section class="py-8 border-t">
-      <h2 class="text-3xl font-bold mb-2">Expert Help for Your Cockpit Build</h2>
-      <p class="text-muted-foreground mb-4">For sim enthusiasts and prosumer cockpit builders</p>
-      <p class="mb-6">
-        Whether you're building a full A320 home cockpit or wiring up your first overhead panel, our consulting
-        service connects you directly with MobiFlight expertise. We help you plan your setup, solve configuration
-        challenges, and get everything running smoothly.
-      </p>
-      <a href="mailto:info@mobiflight.com" class="text-primary underline font-semibold">
-        Book a consultation &rarr;
-      </a>
-    </section>
-  </Container>
-
-  <!-- Service 4: Sponsoring -->
+  <!-- Sponsoring -->
   <Container>
     <section class="py-8 border-t">
       <h2 class="text-3xl font-bold mb-2">Sponsor MobiFlight</h2>
