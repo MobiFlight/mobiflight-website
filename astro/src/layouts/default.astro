@@ -31,6 +31,7 @@ import GoogleTag from "@/components/mobiflight/consent/google-tag.astro"
 import CookieConsent from "@/components/mobiflight/consent/cookie-consent.astro"
 import NewsletterPopup from "@/components/mobiflight/newsletter/popup.astro"
 import Navigation from "@/components/mobiflight/navigation.astro"
+import HeadLinks from "@/components/mobiflight/head-links.astro"
 ---
 
 <html lang="en">
@@ -53,6 +54,7 @@ import Navigation from "@/components/mobiflight/navigation.astro"
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <HeadLinks />
     <NewsletterPopup />
   </head>
   <body class={`flex flex-col overflow-x-hidden ${className}`}>

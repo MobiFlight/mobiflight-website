@@ -9,6 +9,7 @@ import Footer from "@/components/mobiflight/footer.astro"
 import GoogleTag from "@/components/mobiflight/consent/google-tag.astro"
 import CookieConsent from "@/components/mobiflight/consent/cookie-consent.astro"
 import Navigation from "@/components/mobiflight/navigation.astro"
+import HeadLinks from "@/components/mobiflight/head-links.astro"
 import Container from "@/components/mobiflight/container.astro"
 ---
 
@@ -25,6 +26,7 @@ import Container from "@/components/mobiflight/container.astro"
       crossorigin
     />
     <title>{frontmatter.title ?? "MobiFlight"}</title>
+    <HeadLinks />
   </head>
   <body class="flex flex-col overflow-x-hidden">
     <Navigation />
