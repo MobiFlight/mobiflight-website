@@ -3,7 +3,8 @@ import Default from "@/layouts/default.astro"
 import Hero from "@/components/mobiflight/hero.astro"
 import heroImage from "@/images/hero-features.jpg"
 
-// Shown for all old forum URLs (/forum/...), with status 410 Gone, see staticwebapp.config.json
+// Old forum URLs (/forum/...) redirect here, see staticwebapp.config.json.
+// Azure cannot serve a rewritten page with a 410 status ("Status code cannot be specified for a rule with Rewrite").
 ---
 
 <Default title="Our Forum Has Closed — Ask on Discord | MobiFlight" class="h-dvh bg-slate-900">
