@@ -8,6 +8,7 @@ import {
 } from "@/components/starwind/card"
 import { Button } from "@/components/starwind/button"
 import LinkWrap from "@/components/mobiflight/link-wrap.astro"
+import { hasNewsPage, newsUrl } from "@/lib/news-pages"
 
 export interface NewsItem {
   date: string
@@ -31,12 +32,15 @@ interface Props {
 }
 
 const { item, baseUrl } = Astro.props
+const pageUrl = hasNewsPage(item) ? newsUrl(item) : undefined
 ---
 
 <Card>
   <CardHeader>
     <p class="text-sm text-muted-foreground">{item.date}</p>
-    <CardTitle class="text-lg">{item.title}</CardTitle>
+    <CardTitle class="text-lg">
+      {pageUrl ? <a href={pageUrl} class="hover:underline">{item.title}</a> : item.title}
+    </CardTitle>
   </CardHeader>
   <CardContent class="flex flex-col gap-4">
     { item.media && (

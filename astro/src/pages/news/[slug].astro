@@ -1,0 +1,69 @@
+---
+import Default from "@/layouts/default.astro"
+import Container from "@/components/mobiflight/container.astro"
+import YoutubeVideo from "@/components/mobiflight/youtube-video.astro"
+import { Button } from "@/components/starwind/button"
+import feed from "@/../public/feed/en/feed.json"
+import type { NewsItem } from "@/components/mobiflight/news/news-card.astro"
+import { hasNewsPage, newsSlug, youtubeId } from "@/lib/news-pages"
+import { relFor } from "@/lib/links"
+
+export function getStaticPaths() {
+  return (feed.community as NewsItem[])
+    .filter(hasNewsPage)
+    .map((item) => ({ params: { slug: newsSlug(item) }, props: { item } }))
+}
+
+interface Props {
+  item: NewsItem
+}
+
+const { item } = Astro.props
+const videoId = youtubeId(item.action?.url)
+const imageUrl = item.media ? `/feed/${item.media.src}` : undefined
+const displayDate = new Date(`${item.date}T00:00:00Z`).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+})
+// the first line is the teaser: use it as the description in search results and link previews
+const description = item.content[0]
+---
+
+<Default title={`${item.title} | MobiFlight News`} description={description} image={imageUrl}>
+  <Container>
+    <article class="py-10 flex flex-col gap-6 max-w-3xl">
+      <a href="/news/" class="text-primary font-semibold underline">&larr; All news</a>
+      <header class="flex flex-col gap-2">
+        <time datetime={item.date} class="text-sm text-muted-foreground">{displayDate}</time>
+        <h1 class="text-4xl font-bold">{item.title}</h1>
+      </header>
+      {
+        videoId ? (
+          <div class="aspect-video w-full rounded-lg overflow-hidden bg-muted">
+            <YoutubeVideo
+              src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+              title={item.title}
+              class="h-full w-full"
+            />
+          </div>
+        ) : (
+          item.media && <img src={imageUrl} alt={item.media.alt} class="w-full rounded-lg object-cover" />
+        )
+      }
+      <div class="flex flex-col gap-3 text-lg">
+        {item.content.map((line) => <p>{line}</p>)}
+      </div>
+      {
+        item.action && (
+          <div>
+            <Button href={item.action.url} rel={relFor(item.action.url)} variant="primary">
+              {item.action.title}
+            </Button>
+          </div>
+        )
+      }
+    </article>
+  </Container>
+</Default>
