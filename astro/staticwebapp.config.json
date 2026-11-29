@@ -3,7 +3,7 @@
     "Access-Control-Allow-Origin": "https://mobiflight.app",
     "Access-Control-Allow-Methods": "GET, OPTIONS"
   },
-  "trailingSlash": "auto",
+  "trailingSlash": "always",
   "routes": [
     {
       "route": "/sitemap.xml",

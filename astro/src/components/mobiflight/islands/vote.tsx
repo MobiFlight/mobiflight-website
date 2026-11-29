@@ -67,7 +67,7 @@ const Vote = ({ voteCount, voteItemId }: VoteProps) => {
 
     if (!user || user.expired) {
       await auth.signinRedirect({
-        state: { returnTo: "/roadmap", itemId: itemId },
+        state: { returnTo: "/roadmap/", itemId: itemId },
       })
       return
     }
@@ -160,7 +160,7 @@ const Vote = ({ voteCount, voteItemId }: VoteProps) => {
                 const auth = getAuth()
                 const user = await auth.getUser()
                 await auth.signinRedirect({
-                  state: { returnTo: "/roadmap", itemId: voteItemId },
+                  state: { returnTo: "/roadmap/", itemId: voteItemId },
                 })
                 return
               }}
