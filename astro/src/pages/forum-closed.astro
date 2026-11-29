@@ -1,0 +1,20 @@
+---
+import Default from "@/layouts/default.astro"
+import Hero from "@/components/mobiflight/hero.astro"
+import heroImage from "@/images/hero-features.jpg"
+
+// Shown for all old forum URLs (/forum/...), with status 410 Gone, see staticwebapp.config.json
+---
+
+<Default title="Our Forum Has Closed — Ask on Discord | MobiFlight" class="h-dvh bg-slate-900">
+  <Hero
+    headline="This runway has been closed"
+    tagline="Sorry! Our old forum has made its final landing and has been retired; its content was mostly out of date. The MobiFlight community now meets on Discord. Bring your questions there: the crew and lots of fellow cockpit builders are happy to help."
+    ctas={[
+      { text: "Join us on Discord", link: "https://mobiflight.com/discord", variant: "primary" },
+      { text: "Read the docs", link: "https://docs.mobiflight.com/", variant: "outline" },
+      { text: "Return to Home", link: "/", variant: "outline" },
+    ]}
+    imageSrc={heroImage.src}
+  />
+</Default>

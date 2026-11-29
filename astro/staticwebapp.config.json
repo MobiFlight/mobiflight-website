@@ -30,6 +30,27 @@
       }
     },
     {
+      "route": "/forum-closed*",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
+      "route": "/forum/*",
+      "rewrite": "/forum-closed/index.html",
+      "statusCode": 410
+    },
+    {
+      "route": "/forum.html",
+      "rewrite": "/forum-closed/index.html",
+      "statusCode": 410
+    },
+    {
+      "route": "/de/forum.html",
+      "rewrite": "/forum-closed/index.html",
+      "statusCode": 410
+    },
+    {
       "route": "/discord",
       "redirect": "https://discord.com/invite/MP37wt8sCm",
       "statusCode": 301
