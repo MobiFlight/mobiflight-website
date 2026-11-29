@@ -37,18 +37,18 @@
     },
     {
       "route": "/forum/*",
-      "rewrite": "/forum-closed/index.html",
-      "statusCode": 410
+      "redirect": "/forum-closed/",
+      "statusCode": 301
     },
     {
       "route": "/forum.html",
-      "rewrite": "/forum-closed/index.html",
-      "statusCode": 410
+      "redirect": "/forum-closed/",
+      "statusCode": 301
     },
     {
       "route": "/de/forum.html",
-      "rewrite": "/forum-closed/index.html",
-      "statusCode": 410
+      "redirect": "/forum-closed/",
+      "statusCode": 301
     },
     {
       "route": "/discord",
