@@ -56,7 +56,8 @@ jobs:
 
   build_and_deploy_job:
     needs: [lint, build]
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    # Pull requests from forks get no secrets, so they can't deploy a preview: skip it for them
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
@@ -67,6 +68,9 @@ jobs:
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
+        # A preview (pull request) may fail without failing the checks, e.g. when all staging
+        # environments are taken. Deploys to production still fail the run.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
         env:
           PUBLIC_GTM_ID: ${{ vars.PUBLIC_GTM_ID }}
         with:
@@ -79,9 +83,12 @@ jobs:
           api_location: "" # Api source code path - optional
           output_location: "dist" # Built app content directory - optional
           ###### End of Repository/Build Configurations ######
+      - name: Report a failed preview
+        if: steps.builddeploy.outcome == 'failure'
+        run: echo "::warning::The preview deploy failed (for example, all staging environments are taken). Lint and build passed; see the Build And Deploy step for details."
 
   close_pull_request_job:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     name: Close Pull Request Job
     steps:
