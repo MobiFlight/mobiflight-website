@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mobiflight>
-  <item version="11.3.1.5">
-    <title>MobiFlight Connector 11.3.1.5 released!</title>
-    <version>11.3.1.5</version>
-    <url>https://github.com/MobiFlight/MobiFlight-Connector/releases/download/11.3.1.5/MobiFlightConnector-11.3.1.5.zip</url>
+  <item version="11.4.0.0">
+    <title>MobiFlight Connector 11.4.0 released!</title>
+    <version>11.4.0</version>
+    <url>https://github.com/MobiFlight/MobiFlight-Connector/releases/download/11.4.0/MobiFlightConnector-11.4.0.zip</url>
     <changelog>https://www.mobiflight.com/en/download.html#Release_Notes</changelog>
-    <checksum algorithm="SHA1">DA35408AD4CC8BD87CDA318DC80D2D1CF45725C8</checksum>
-    <beta>yes</beta>
-  </item>
-  <item version="11.3.1.0">
-    <title>MobiFlight Connector 11.3.1 released!</title>
-    <version>11.3.1</version>
-    <url>https://github.com/MobiFlight/MobiFlight-Connector/releases/download/11.3.1/MobiFlightConnector-11.3.1.zip</url>
-    <changelog>https://www.mobiflight.com/en/download.html#Release_Notes</changelog>
-    <checksum algorithm="SHA1">C3780832E21386F37190DBB161B00AF0B9317093</checksum>
+    <checksum algorithm="SHA1">C617D85DC53CD2C258A2259E2284D53F228CDCD8</checksum>
     <beta>no</beta>
   </item>
 </mobiflight>
