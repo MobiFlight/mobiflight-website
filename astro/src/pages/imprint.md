@@ -1,6 +1,7 @@
 ---
 layout: "@/layouts/default-md.astro"
 title: "MobiFlight - Impressum"
+description: "Impressum (legal notice) for mobiflight.com: who operates the MobiFlight website and how to contact us."
 ---
 
 # Impressum

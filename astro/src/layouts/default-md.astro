@@ -3,6 +3,15 @@
 // import Footer from '../components/Footer.astro';
 // Markdown layouts receive the page's frontmatter as a prop
 const { frontmatter } = Astro.props
+const title = frontmatter.title ?? "MobiFlight"
+// shown in search results and link previews (Discord, Facebook, X, ...)
+const description =
+  frontmatter.description ??
+  "MobiFlight is free, open-source software that connects Arduino and Raspberry Pi Pico boards to your flight simulator to build your own home cockpit."
+const imageUrl = new URL(
+  frontmatter.image ?? "https://shop.mobiflight.com/wp-content/uploads/2026/02/homepage-mcp.jpg",
+  Astro.site,
+)
 // style import
 import "@/styles/mobiflight.css"
 import Footer from "@/components/mobiflight/footer.astro"
@@ -25,7 +34,14 @@ import Container from "@/components/mobiflight/container.astro"
       type="font/woff2"
       crossorigin
     />
-    <title>{frontmatter.title ?? "MobiFlight"}</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MobiFlight" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
     <HeadLinks />
   </head>
   <body class="flex flex-col overflow-x-hidden">
