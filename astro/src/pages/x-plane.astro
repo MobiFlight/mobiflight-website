@@ -1,0 +1,35 @@
+---
+import SimulatorPage from "@/components/mobiflight/simulator-page.astro"
+
+const docs = "https://docs.mobiflight.com"
+---
+
+<SimulatorPage
+  title="MobiFlight for X-Plane 12 and 11 — Home Cockpit Hardware"
+  description="Connect Arduino and Raspberry Pi Pico boards, cockpit panels and game controllers to X-Plane 12 and 11 with DataRefs, commands and 7,000+ presets. Free."
+  headline="MobiFlight for X-Plane"
+  tagline="Connect your home cockpit hardware to X-Plane 12 and X-Plane 11. Free and open source."
+  versions={["X-Plane 12", "X-Plane 11", "X-Plane 10 and 9"]}
+  howItWorks={[
+    "MobiFlight talks to X-Plane directly, using X-Plane's native DataRefs and commands.",
+    "Commands trigger cockpit actions, such as the autopilot heading knob, and are the simplest way to configure inputs. DataRefs are simulator variables like speed, altitude or warning lights; MobiFlight reads them to drive your LEDs, displays, gauges and motors.",
+  ]}
+  presets="HubHop has over 7,000 presets for X-Plane, for many popular aircraft. Pick the preset for your aircraft instead of looking up DataRefs and commands yourself. To find anything else, the DataRefTool plugin shows what changes in the cockpit as you click around."
+  setupSteps={[
+    "Download and install MobiFlight.",
+    "Connect your board, panel or controller, and create a project in MobiFlight.",
+    "Add input configurations with the X-Plane action type, and output configurations with X-Plane DataRefs, using the HubHop presets for your aircraft.",
+    "Start X-Plane, load a flight and press Run in MobiFlight.",
+  ]}
+  guides={[
+    { text: "Getting started: parking brake switch and LED", href: `${docs}/getting-started/` },
+    { text: "X-Plane DataRefs and commands", href: `${docs}/features/x-plane-datarefs-and-commands/` },
+    { text: "X-Plane input actions", href: `${docs}/features/input-action-types/x-plane-all-versions/` },
+    { text: "X-Plane DataRef outputs", href: `${docs}/features/output-variable-types/xplane-dataref/` },
+  ]}
+  related={[
+    { text: "MobiFlight for Microsoft Flight Simulator", href: "/msfs/" },
+    { text: "Supported simulators", href: `${docs}/features/supported-simulators/` },
+    { text: "Get help", href: "/support/" },
+  ]}
+/>

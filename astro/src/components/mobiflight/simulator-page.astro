@@ -1,0 +1,98 @@
+---
+// Shared layout for the simulator landing pages (/msfs/, /x-plane/)
+import Default from "@/layouts/default.astro"
+import Hero from "@/components/mobiflight/hero.astro"
+import Container from "@/components/mobiflight/container.astro"
+import IconDownload from "@/components/mobiflight/icons/icon-download.astro"
+import IconDocs from "@/components/mobiflight/icons/icon-docs.astro"
+import heroImage from "@/images/hero-features.jpg"
+
+type Link = { text: string; href: string }
+
+interface Props {
+  title: string
+  description: string
+  headline: string
+  tagline: string
+  // which simulator versions are supported
+  versions: string[]
+  // how MobiFlight talks to the simulator
+  howItWorks: string[]
+  // HubHop preset count and what it covers
+  presets: string
+  setupSteps: string[]
+  guides: Link[]
+  // other simulator pages and related pages
+  related: Link[]
+}
+
+const { title, description, headline, tagline, versions, howItWorks, presets, setupSteps, guides, related } =
+  Astro.props
+---
+
+<Default title={title} description={description} image={heroImage.src}>
+  <Hero
+    headline={headline}
+    tagline={tagline}
+    ctas={[
+      { icon: IconDownload, text: "Download Free", link: "/download/", variant: "primary" },
+      { icon: IconDocs, text: "Getting started", link: "https://docs.mobiflight.com/getting-started/", variant: "outline" },
+    ]}
+    imageSrc={heroImage.src}
+  />
+
+  <Container>
+    <section class="py-8 grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Supported versions</h2>
+        <ul class="list-disc pl-6 flex flex-col gap-1 text-lg">
+          {versions.map((version) => <li>{version}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold mb-4">How it works</h2>
+        <div class="flex flex-col gap-3">
+          {howItWorks.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+  </Container>
+
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-2">Presets for your aircraft</h2>
+      <p class="mb-4 max-w-3xl">{presets}</p>
+      <a href="https://hubhop.mobiflight.com" class="text-primary font-semibold underline">Browse HubHop &rarr;</a>
+    </section>
+  </Container>
+
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-4">Set it up</h2>
+      <ol class="list-decimal pl-6 flex flex-col gap-2 text-lg">
+        {setupSteps.map((step) => <li>{step}</li>)}
+      </ol>
+    </section>
+  </Container>
+
+  <Container>
+    <section class="py-8 border-t grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Guides</h2>
+        <ul class="flex flex-col gap-2">
+          {guides.map((link) => (
+            <li><a href={link.href} class="text-primary underline">{link.text}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold mb-4">See also</h2>
+        <ul class="flex flex-col gap-2">
+          {related.map((link) => (
+            <li><a href={link.href} class="text-primary underline">{link.text}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </Container>
+</Default>
