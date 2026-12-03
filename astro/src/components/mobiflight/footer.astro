@@ -2,6 +2,53 @@
 import Container from "@/components/mobiflight/container.astro"
 import SocialIcons from "@/components/mobiflight/social-icons.astro"
 import Separator from "@/components/starwind/separator/Separator.astro"
+
+// Link map: every important page, on every page
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { text: "Download", href: "/download/" },
+      { text: "Features", href: "/features/" },
+      { text: "Roadmap", href: "/roadmap/" },
+      { text: "Documentation", href: "https://docs.mobiflight.com" },
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      { text: "Discord", href: "https://mobiflight.com/discord" },
+      { text: "HubHop presets", href: "https://hubhop.mobiflight.com" },
+      { text: "YouTube", href: "https://www.youtube.com/@MobiFlight" },
+      { text: "GitHub", href: "https://github.com/MobiFlight" },
+      { text: "Newsletter", href: "/newsletter/" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { text: "Support", href: "/support/" },
+      { text: "Troubleshooting", href: "https://docs.mobiflight.com/troubleshooting/" },
+      { text: "Report a bug", href: "https://github.com/MobiFlight/MobiFlight-Connector/issues" },
+    ],
+  },
+  {
+    title: "Back the project",
+    links: [
+      { text: "Contribute", href: "/contribute/" },
+      { text: "MobiFlight Club", href: "/club/" },
+      { text: "Sponsors", href: "/sponsors/" },
+      { text: "Shop", href: "https://shop.mobiflight.com" },
+    ],
+  },
+  {
+    title: "MobiFlight",
+    links: [
+      { text: "About the project", href: "/about/" },
+      { text: "Professional services", href: "/services/" },
+    ],
+  },
+]
 ---
 
 <div class="flex flex-col gap-8 text-sm pb-16 text-background bg-slate-900">
@@ -15,6 +62,22 @@ import Separator from "@/components/starwind/separator/Separator.astro"
       />
     </div>
     <h3 class="text-2xl font-bold">Easy. Flexible. Free. 100% Open Source.</h3>
+  </Container>
+  <Container>
+    <nav aria-label="Footer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+      {
+        columns.map((column) => (
+          <div class="flex flex-col gap-2">
+            <h4 class="font-semibold uppercase tracking-wide text-xs opacity-70">{column.title}</h4>
+            {column.links.map((link) => (
+              <a href={link.href} class="hover:underline">
+                {link.text}
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </nav>
   </Container>
   <Container>
     <div class="grid grid-cols-3 gap-4">
