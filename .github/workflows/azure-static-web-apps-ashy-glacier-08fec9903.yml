@@ -60,6 +60,8 @@ jobs:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     name: Build and Deploy Job
+    outputs:
+      static_web_app_url: ${{ steps.builddeploy.outputs.static_web_app_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -86,6 +88,14 @@ jobs:
       - name: Report a failed preview
         if: steps.builddeploy.outcome == 'failure'
         run: echo "::warning::The preview deploy failed (for example, all staging environments are taken). Lint and build passed; see the Build And Deploy step for details."
+
+  # Pull requests are tested on their preview site, pushes to main on production.
+  smoke_test:
+    needs: build_and_deploy_job
+    name: Smoke Test
+    uses: ./.github/workflows/smoke-tests.yml
+    with:
+      base_url: ${{ github.event_name == 'push' && 'https://mobiflight.com' || needs.build_and_deploy_job.outputs.static_web_app_url }}
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
