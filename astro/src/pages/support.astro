@@ -1,0 +1,141 @@
+---
+import Default from "@/layouts/default.astro"
+import Hero from "@/components/mobiflight/hero.astro"
+import Container from "@/components/mobiflight/container.astro"
+import IconDocs from "@/components/mobiflight/icons/icon-docs.astro"
+import IconDiscord from "@/components/mobiflight/icons/icon-discord.astro"
+
+const heroImage = "https://shop.mobiflight.com/wp-content/uploads/2026/02/homepage-mcp.jpg"
+const docs = "https://docs.mobiflight.com"
+const discordUrl = "https://mobiflight.com/discord"
+
+// Most common questions, each answered by a docs page
+const commonProblems = [
+  {
+    problem: "My board isn't detected",
+    answer: "Some boards need a USB driver before Windows sees them. Which one depends on the chip next to the USB connector.",
+    link: `${docs}/guides/installing-drivers/`,
+    linkText: "Installing board drivers",
+  },
+  {
+    problem: "MobiFlight can't tell which board I connected",
+    answer: "Common with Arduino clones. You pick the board type yourself and install the firmware from Controller Management.",
+    link: `${docs}/guides/flashing-ambiguous-boards/`,
+    linkText: "Flashing ambiguous boards",
+  },
+  {
+    problem: "Installing the firmware fails",
+    answer: "Step-by-step fixes for boards that won't take the MobiFlight firmware.",
+    link: `${docs}/guides/solving-flashing-errors/`,
+    linkText: "Solving flashing errors",
+  },
+  {
+    problem: "“Waiting for WASM Module” in MSFS 2020 or 2024",
+    answer: "MobiFlight talks to Microsoft Flight Simulator through a WASM module. Reinstalling or enabling it usually fixes this.",
+    link: `${docs}/guides/wasm-module/`,
+    linkText: "WASM module",
+  },
+  {
+    problem: "An encoder, display or potentiometer acts up",
+    answer: "Troubleshooting guides for encoders, LCDs, 7-segment displays and potentiometers.",
+    link: `${docs}/troubleshooting/`,
+    linkText: "Troubleshooting",
+  },
+  {
+    problem: "I need a configuration for my aircraft",
+    answer: "Thousands of ready-made presets for many aircraft, shared by the community.",
+    link: "https://hubhop.mobiflight.com",
+    linkText: "Search HubHop presets",
+  },
+]
+---
+
+<Default
+  title="MobiFlight Support — Docs, Troubleshooting and Community Help"
+  description="Get help with MobiFlight: getting started guides, fixes for common problems with boards, firmware and the MSFS WASM module, HubHop presets and our Discord community."
+>
+  <Hero
+    headline="Get help with MobiFlight"
+    tagline="Guides, fixes for common problems and a helpful community."
+    ctas={[
+      { icon: IconDocs, text: "Documentation", link: docs, variant: "primary" },
+      { icon: IconDiscord, text: "Ask on Discord", link: discordUrl, variant: "outline" },
+    ]}
+    imageSrc={heroImage}
+  />
+
+  <!-- Start here -->
+  <Container>
+    <section class="py-8">
+      <h2 class="text-3xl font-bold mb-2">New to MobiFlight?</h2>
+      <p class="text-muted-foreground mb-4 max-w-3xl">
+        The getting started guide walks you through your first project: a parking brake
+        switch with an indicator LED, in Microsoft Flight Simulator or X-Plane.
+      </p>
+      <a href={`${docs}/getting-started/`} class="text-primary font-semibold underline">
+        Getting started guide &rarr;
+      </a>
+    </section>
+  </Container>
+
+  <!-- Common problems -->
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-6">Common problems</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {
+          commonProblems.map((item) => (
+            <article class="rounded-xl border p-5 bg-muted/20 flex flex-col gap-2">
+              <h3 class="font-semibold text-lg">{item.problem}</h3>
+              <p class="text-muted-foreground">{item.answer}</p>
+              <a href={item.link} class="text-primary font-semibold underline mt-auto">
+                {item.linkText} &rarr;
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </Container>
+
+  <!-- Ask the community -->
+  <Container>
+    <section class="py-8 border-t grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-bold mb-2">Ask the community</h2>
+        <p class="mb-4">
+          Thousands of cockpit builders and the MobiFlight team help each other on Discord.
+          Share your MobiFlight logs with your question: it makes it much easier for others to help.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href={discordUrl} class="text-primary font-semibold underline">Join our Discord &rarr;</a>
+          <a href={`${docs}/guides/sharing-logs/`} class="text-primary font-semibold underline">How to share logs &rarr;</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold mb-2">Found a bug?</h2>
+        <p class="mb-4">
+          Report it on GitHub, ideally with the steps to reproduce it and your logs.
+        </p>
+        <a
+          href="https://github.com/MobiFlight/MobiFlight-Connector/issues"
+          class="text-primary font-semibold underline"
+        >
+          Report a bug on GitHub &rarr;
+        </a>
+      </div>
+    </section>
+  </Container>
+
+  <!-- Paid help -->
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-2">Need hands-on help with your cockpit build?</h2>
+      <p class="text-muted-foreground mb-4 max-w-3xl">
+        For larger projects, the MobiFlight team offers consulting: we help you plan your setup
+        and solve configuration problems directly with you.
+      </p>
+      <a href="/services/" class="text-primary font-semibold underline">Professional services &rarr;</a>
+    </section>
+  </Container>
+</Default>
