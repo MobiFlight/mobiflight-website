@@ -10,6 +10,8 @@ export type Sponsor = {
   href: string | null
   amount: number
   sizeClass: string
+  // short text about the sponsor, shown on the /sponsors/ page
+  description?: string
 }
 
 const SPONSOR_AMOUNT_MIN =50
@@ -58,6 +60,8 @@ let lastAmount: number | null = null
       target="_blank"
       rel="noopener noreferrer"
       class="underline text-primary font-semibold">Become a Sponsor →</a
+    >
+    <a href="/sponsors/" class="underline text-primary font-semibold">See all our sponsors →</a
     >
   </section>
 </Container>
