@@ -110,5 +110,12 @@
     "href": "https://flyhoneycomb.com/?ref=MOBIFLIGHT",
     "amount": 200,
     "sizeClass": "h-28"
+  },
+  {
+    "name": "NEXGENSIM",
+    "logo": "/sponsors/nexgensim-logo.png",
+    "href": "https://nexgensim.com/?ref=MOBIFLIGHT",
+    "amount": 200,
+    "sizeClass": "h-20"
   }
 ]
