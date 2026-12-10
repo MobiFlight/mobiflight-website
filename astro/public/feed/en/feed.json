@@ -1,6 +1,24 @@
 {
   "community": [
     {
+      "date": "2026-12-09",
+      "title": "MobiFlight 11.4 Release Review!",
+      "content": [
+        "We just published our v11.4 release review video!",
+        "Learn everything about the new features and the highlights of our latest MobiFlight milestone."
+      ],
+      "media": {
+        "type": "image",
+        "src": "media/releases/release-11.4-thumbnail.jpg",
+        "alt": "Thumbnail for the MobiFlight release review video"
+      },
+      "tags": ["community"],
+      "action": {
+        "title": "Watch it now!",
+        "url": "https://youtu.be/gndLDJB7tuU"
+      }
+    },
+    {
       "date": "2026-09-28",
       "title": "MobiFlight just got FASTER!",
       "content": [
