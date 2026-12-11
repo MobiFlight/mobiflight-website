@@ -7,11 +7,21 @@ import Sponsors from "@/components/mobiflight/sponsors.astro"
 import ValueProposition from "@/components/mobiflight/value-proposition.astro"
 import IconDownload from "@/components/mobiflight/icons/icon-download.astro"
 import IconDocs from "@/components/mobiflight/icons/icon-docs.astro"
+import StructuredData from "@/components/mobiflight/structured-data.astro"
+import { organization, organizationRef } from "@/lib/organization"
+
+const website = {
+  "@type": "WebSite",
+  name: "MobiFlight",
+  url: "https://mobiflight.com/",
+  publisher: organizationRef,
+}
 
 const heroImage = "https://shop.mobiflight.com/wp-content/uploads/2026/02/homepage-mcp.jpg"
 ---
 
 <Default title="MobiFlight — Soar Higher with the Ultimate Flight Sim Hardware Companion">
+  <StructuredData slot="head" data={[organization, website]} />
   <Hero
     headline="Manage your flight sim hardware"
     tagline="Easy. Free. 100% Open Source."
