@@ -1,4 +1,5 @@
 ---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/starwind/accordion"
 import Default from "../layouts/default.astro"
 import Hero from "@/components/mobiflight/hero.astro"
 import Container from "@/components/mobiflight/container.astro"
@@ -103,14 +104,18 @@ const heroImage =
         <ul class="list-disc pl-6 flex flex-col gap-1 text-lg">
           <li>A Windows PC with your flight simulator</li>
           <li>
-            A supported board, such as an Arduino Mega, Nano or Pro Micro, or a Raspberry Pi Pico
-            (<a href="https://docs.mobiflight.com/boards/" class="text-primary underline">supported boards</a>)
+            Your flight sim gear: MobiFlight works with basically any controller that your PC and flight simulator
+            recognize, such as joysticks, throttles, yokes, button boxes and MIDI controllers
           </li>
           <li>
-            Or a MobiFlight-ready panel or controller, for example from our
-            <a href="https://shop.mobiflight.com/partner-products" class="text-primary underline">partners</a>
+            Extend your setup with your own DIY controllers, built with an Arduino Mega, Nano or Pro Micro, or a
+            Raspberry Pi Pico (<a href="https://docs.mobiflight.com/boards/" class="text-primary underline">supported boards</a>)
           </li>
         </ul>
+        <p class="mt-4 text-lg">
+          Compatible gear is also available through our
+          <a href="https://shop.mobiflight.com/partner-products" class="text-primary underline">partner products</a> page.
+        </p>
       </div>
     </section>
   </Container>
@@ -122,7 +127,7 @@ const heroImage =
       <ol class="list-decimal pl-6 flex flex-col gap-2 text-lg">
         <li>Close your flight simulator. For MSFS 2020 and 2024 this matters: the installer adds the MobiFlight WASM module to the simulator.</li>
         <li>Download the installer above and run it. MobiFlight starts automatically when the installation is done.</li>
-        <li>Connect your board. When MobiFlight asks, install the MobiFlight firmware on it.</li>
+        <li>Connect your hardware. If it's an Arduino or Raspberry Pi Pico board, MobiFlight offers to install its firmware.</li>
         <li>Create a project and add your first switch or LED, then press Run and start your simulator.</li>
       </ol>
       <p class="mt-4">
@@ -177,36 +182,50 @@ const heroImage =
   <Container>
     <section class="py-8 border-t">
       <h2 class="text-3xl font-bold mb-4">Frequently asked questions</h2>
-      <div class="flex flex-col gap-3">
-        <details class="border rounded-lg p-4 group">
-          <summary class="font-semibold text-lg cursor-pointer">Is MobiFlight really free?</summary>
-          <p class="mt-2">Yes. MobiFlight is free, open-source software under the MIT license. It's developed by a small team and community and funded by sponsors, club members and donations.</p>
-        </details>
-        <details class="border rounded-lg p-4 group">
-          <summary class="font-semibold text-lg cursor-pointer">Does MobiFlight run on Mac or Linux?</summary>
-          <p class="mt-2">No. MobiFlight is a Windows application.</p>
-        </details>
-        <details class="border rounded-lg p-4 group">
-          <summary class="font-semibold text-lg cursor-pointer">Do I need to know how to program?</summary>
-          <p class="mt-2">No. You configure everything in the MobiFlight app: pick a board, add devices such as switches, LEDs, displays or motors, and choose what they do in the simulator. Ready-made presets for many aircraft are available on <a href="https://hubhop.mobiflight.com" class="text-primary underline">HubHop</a>.</p>
-        </details>
-        <details class="border rounded-lg p-4 group">
-          <summary class="font-semibold text-lg cursor-pointer">Which version should I download?</summary>
-          <p class="mt-2">The latest release above is the stable version and the right choice for most people. To try new features early, you can <a href="https://docs.mobiflight.com/guides/joining-the-beta-program/" class="text-primary underline">join the beta program</a> from the MobiFlight settings. Older versions are on GitHub.</p>
-        </details>
-        <details class="border rounded-lg p-4 group">
-          <summary class="font-semibold text-lg cursor-pointer">How do I update MobiFlight?</summary>
-          <p class="mt-2">MobiFlight lets you know when a new version is available and installs it for you. You can also download the latest installer from this page at any time.</p>
-        </details>
-        <details class="border rounded-lg p-4 group">
-          <summary class="font-semibold text-lg cursor-pointer">MobiFlight shows “Waiting for WASM Module”. What now?</summary>
-          <p class="mt-2">In MSFS 2020 and 2024, MobiFlight uses a WASM module inside the simulator. Usually <a href="https://docs.mobiflight.com/guides/wasm-module/" class="text-primary underline">reinstalling or enabling the module</a> fixes it.</p>
-        </details>
-        <details class="border rounded-lg p-4 group">
-          <summary class="font-semibold text-lg cursor-pointer">Where can I get help?</summary>
-          <p class="mt-2">Start with the <a href="https://docs.mobiflight.com" class="text-primary underline">documentation</a> and its <a href="https://docs.mobiflight.com/troubleshooting/" class="text-primary underline">troubleshooting</a> section. For anything else, ask the community on <a href="https://mobiflight.com/discord" class="text-primary underline">Discord</a>.</p>
-        </details>
-      </div>
+      <Accordion type="multiple">
+        <AccordionItem value="faq-1">
+          <AccordionTrigger class="text-lg">Is MobiFlight really free?</AccordionTrigger>
+          <AccordionContent>
+            <p>Yes. MobiFlight is free, open-source software under the MIT license. It's developed by a small team and community and funded by sponsors, club members and donations.</p>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="faq-2">
+          <AccordionTrigger class="text-lg">Does MobiFlight run on Mac or Linux?</AccordionTrigger>
+          <AccordionContent>
+            <p>No. MobiFlight is a Windows application.</p>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="faq-3">
+          <AccordionTrigger class="text-lg">Do I need to know how to program?</AccordionTrigger>
+          <AccordionContent>
+            <p>No. You configure everything in the MobiFlight app: pick a board, add devices such as switches, LEDs, displays or motors, and choose what they do in the simulator. Ready-made presets for many aircraft are available on <a href="https://hubhop.mobiflight.com" class="text-primary underline">HubHop</a>.</p>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="faq-4">
+          <AccordionTrigger class="text-lg">Which version should I download?</AccordionTrigger>
+          <AccordionContent>
+            <p>The latest release above is the stable version and the right choice for most people. To try new features early, you can <a href="https://docs.mobiflight.com/guides/joining-the-beta-program/" class="text-primary underline">join the beta program</a> from the MobiFlight settings. Older versions are on GitHub.</p>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="faq-5">
+          <AccordionTrigger class="text-lg">How do I update MobiFlight?</AccordionTrigger>
+          <AccordionContent>
+            <p>MobiFlight lets you know when a new version is available and installs it for you. You can also download the latest installer from this page at any time.</p>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="faq-6">
+          <AccordionTrigger class="text-lg">MobiFlight shows “Waiting for WASM Module”. What now?</AccordionTrigger>
+          <AccordionContent>
+            <p>In MSFS 2020 and 2024, MobiFlight uses a WASM module inside the simulator. Usually <a href="https://docs.mobiflight.com/guides/wasm-module/" class="text-primary underline">reinstalling or enabling the module</a> fixes it.</p>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="faq-7">
+          <AccordionTrigger class="text-lg">Where can I get help?</AccordionTrigger>
+          <AccordionContent>
+            <p>Start with the <a href="https://docs.mobiflight.com" class="text-primary underline">documentation</a> and its <a href="https://docs.mobiflight.com/troubleshooting/" class="text-primary underline">troubleshooting</a> section. For anything else, ask the community on <a href="https://mobiflight.com/discord" class="text-primary underline">Discord</a>.</p>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </section>
   </Container>
 
