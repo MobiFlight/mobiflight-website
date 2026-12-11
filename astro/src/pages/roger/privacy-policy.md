@@ -1,6 +1,7 @@
 ---
 layout: "@/layouts/default-md.astro"
 title: "Roger, the MobiFlight Assistant - Privacy Policy"
+description: "Privacy policy for Roger, the automated MobiFlight assistant on our Discord server: what data it processes and why."
 ---
 # Privacy Policy – Roger, the MobiFlight Assistant
 

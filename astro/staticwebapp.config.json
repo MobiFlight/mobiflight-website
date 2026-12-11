@@ -6,6 +6,17 @@
   "trailingSlash": "auto",
   "routes": [
     {
+      "route": "/sitemap.xml",
+      "redirect": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "route": "/supporter*",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
       "route": "/sponsors.json",
       "headers": {
         "Content-Type": "application/json; charset=utf-8",
@@ -25,8 +36,29 @@
       }
     },
     {
+      "route": "/forum-closed*",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
+      "route": "/forum/*",
+      "redirect": "/forum-closed/",
+      "statusCode": 301
+    },
+    {
+      "route": "/forum.html",
+      "redirect": "/forum-closed/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/forum.html",
+      "redirect": "/forum-closed/",
+      "statusCode": 301
+    },
+    {
       "route": "/discord",
-      "redirect": "https://discord.gg/MP37wt8sCm",
+      "redirect": "https://discord.com/invite/MP37wt8sCm",
       "statusCode": 301
     },
     {
@@ -46,7 +78,7 @@
     },
     {
       "route": "/en/newsletter/signup.html",
-      "redirect": "/newsletter",
+      "redirect": "/newsletter/",
       "statusCode": 301
     },
     {
@@ -86,22 +118,22 @@
     },
     {
       "route": "/community-products/a320-minioverhead-panel.html",
-      "redirect": "https://shop.mobiflight.com/product/a320-mini-overhead-panel-by-madmonkey",
+      "redirect": "https://shop.mobiflight.com/product/a320-mini-overhead-panel-by-madmonkey/",
       "statusCode": 301
     },
     {
       "route": "/input-devices/encoder-connection-kit.html",
-      "redirect": "https://shop.mobiflight.com/product/encoder-connection-kit",
+      "redirect": "https://shop.mobiflight.com/product/encoder-connection-kit/",
       "statusCode": 301
     },
     {
       "route": "/redirects/docs/a320-minioverhead-panel.html",
-      "redirect": "https://shop.mobiflight.com/product/a320-mini-overhead-panel-by-madmonkey",
+      "redirect": "https://shop.mobiflight.com/product/a320-mini-overhead-panel-by-madmonkey/",
       "statusCode": 301
     },
     {
       "route": "/redirects/products/nano.html",
-      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c",
+      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c/",
       "statusCode": 301
     },
     {
@@ -111,12 +143,12 @@
     },
     {
       "route": "/links/connector/info/website/nano",
-      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c",
+      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c/",
       "statusCode": 301
     },
     {
       "route": "/links/connector/info/website/nano.html",
-      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c",
+      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c/",
       "statusCode": 301
     },
     {
@@ -126,7 +158,7 @@
     },
     {
       "route": "/links/connector/info/website/mega.html",
-      "redirect": "https://shop.mobiflight.com/product/arduino-mega-2560-pro-mini-usb-c",
+      "redirect": "https://shop.mobiflight.com/product/arduino-mega-2560-pro-mini-usb-c/",
       "statusCode": 301
     },
     {
@@ -136,7 +168,7 @@
     },
     {
       "route": "/links/connector/info/website/micro.html",
-      "redirect": "https://shop.mobiflight.com/product/arduino-pro-micro-usb-c",
+      "redirect": "https://shop.mobiflight.com/product/arduino-pro-micro-usb-c/",
       "statusCode": 301
     },
     {
@@ -146,27 +178,27 @@
     },
     {
       "route": "/links/connector/info/website/uno.html",
-      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c",
+      "redirect": "https://shop.mobiflight.com/product/arduino-nano-usb-c/",
       "statusCode": 301
     },
     {
       "route": "/shop/single-encoder-bundle",
-      "redirect": "https://shop.mobiflight.com/product/single-encoder-bundle",
+      "redirect": "https://shop.mobiflight.com/product/single-encoder-bundle/",
       "statusCode": 301
     },
     {
       "route": "/shop/dual-encoder-bundle",
-      "redirect": "https://shop.mobiflight.com/product/dual-encoder-bundle",
+      "redirect": "https://shop.mobiflight.com/product/dual-encoder-bundle/",
       "statusCode": 301
     },
     {
       "route": "/shop/prototyping-board-v2",
-      "redirect": "https://shop.mobiflight.com/product/prototyping-board-v2",
+      "redirect": "https://shop.mobiflight.com/product/prototyping-board-v2/",
       "statusCode": 301
     },
     {
       "route": "/shop/switch-12mm-panel-mount",
-      "redirect": "https://shop.mobiflight.com/product/switch-12mm-panel-mount",
+      "redirect": "https://shop.mobiflight.com/product/switch-12mm-panel-mount/",
       "statusCode": 301
     },
     {
@@ -176,7 +208,7 @@
     },
     {
       "route": "/en/download.html",
-      "redirect": "/download",
+      "redirect": "/download/",
       "statusCode": 301
     },
     {
@@ -186,12 +218,247 @@
     },
     {
       "route": "/en/imprint.html",
-      "redirect": "/imprint",
+      "redirect": "/imprint/",
       "statusCode": 301
     },
     {
       "route": "/en/tutorials/community-guides/expression-syntax-guide.html",
       "redirect": "https://docs.mobiflight.com/guides/modifying-values-with-ncalc/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/faq.html",
+      "redirect": "https://docs.mobiflight.com/troubleshooting/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/firmware.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/module.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/software.html",
+      "redirect": "https://docs.mobiflight.com/getting-started/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/supported-hardware.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/documentation/community-feedback-program.html",
+      "redirect": "https://docs.mobiflight.com/guides/joining-the-beta-program/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/aircraft-guides.html",
+      "redirect": "https://docs.mobiflight.com/guides/finding-creating-profiles/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/aircraft-guides/*",
+      "redirect": "https://docs.mobiflight.com/guides/finding-creating-profiles/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides/easy-driver-tutorial.html",
+      "redirect": "https://docs.mobiflight.com/devices/stepper-motor/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides/working-with-digital-values.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/community-guides/youtube-video-tutorials.html",
+      "redirect": "https://www.youtube.com/@mobiflight",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/led-parking-brake.html",
+      "redirect": "https://docs.mobiflight.com/devices/led/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/switch-parking-brake.html",
+      "redirect": "https://docs.mobiflight.com/devices/button-switch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/servo-motor-flaps-gauge.html",
+      "redirect": "https://docs.mobiflight.com/devices/servo/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/tutorials/seven-segment-display.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/download/thank-you.html",
+      "redirect": "/download/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/privacy.html",
+      "redirect": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/signup.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/new-signup.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/activation-confirmation.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/registration-confirmation.html",
+      "redirect": "/newsletter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/download.html",
+      "redirect": "/download/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/impressum.html",
+      "redirect": "/imprint/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/datenschutz.html",
+      "redirect": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/faq.html",
+      "redirect": "https://docs.mobiflight.com/troubleshooting/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/firmware-update.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/dokumentation/module.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/dokumentation/software.html",
+      "redirect": "https://docs.mobiflight.com/getting-started/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/community-guides.html",
+      "redirect": "https://docs.mobiflight.com/guides/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/community-guides/digitale-zahlen.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/7-segment-anzeige.html",
+      "redirect": "https://docs.mobiflight.com/devices/seven-segment-display/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/led-parkbremse.html",
+      "redirect": "https://docs.mobiflight.com/devices/led/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/schalter-parkbremse.html",
+      "redirect": "https://docs.mobiflight.com/devices/button-switch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/tutorials/servo-motor-fuer-flaps-anzeige.html",
+      "redirect": "https://docs.mobiflight.com/devices/servo/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/videos.html",
+      "redirect": "https://www.youtube.com/@mobiflight",
+      "statusCode": 301
+    },
+    {
+      "route": "/download.html",
+      "redirect": "/download/",
+      "statusCode": 301
+    },
+    {
+      "route": "/devices.html",
+      "redirect": "https://docs.mobiflight.com/devices/",
+      "statusCode": 301
+    },
+    {
+      "route": "/firmware-update.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/expression-syntax-guide.html",
+      "redirect": "https://docs.mobiflight.com/guides/modifying-values-with-ncalc/",
+      "statusCode": 301
+    },
+    {
+      "route": "/dokumentation/module.html",
+      "redirect": "https://docs.mobiflight.com/boards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/dokumentation/software.html",
+      "redirect": "https://docs.mobiflight.com/getting-started/",
+      "statusCode": 301
+    },
+    {
+      "route": "/tutorials/led-parkbremse.html",
+      "redirect": "https://docs.mobiflight.com/devices/led/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/*",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/*",
+      "redirect": "/",
       "statusCode": 301
     }
   ],

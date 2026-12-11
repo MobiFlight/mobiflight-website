@@ -7,6 +7,8 @@ interface Props {
   description?: string
   // preview image for shared links, a URL or a path relative to the site
   image?: string
+  // keep the page out of search results (thank-you pages, auth callbacks, 404)
+  noindex?: boolean
   class?: string
 }
 
@@ -19,6 +21,7 @@ const {
   title,
   description = defaultDescription,
   image = defaultImage,
+  noindex = false,
   class: className,
 } = Astro.props
 
@@ -31,6 +34,7 @@ import GoogleTag from "@/components/mobiflight/consent/google-tag.astro"
 import CookieConsent from "@/components/mobiflight/consent/cookie-consent.astro"
 import NewsletterPopup from "@/components/mobiflight/newsletter/popup.astro"
 import Navigation from "@/components/mobiflight/navigation.astro"
+import HeadLinks from "@/components/mobiflight/head-links.astro"
 ---
 
 <html lang="en">
@@ -47,12 +51,14 @@ import Navigation from "@/components/mobiflight/navigation.astro"
     />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MobiFlight" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <HeadLinks />
     <NewsletterPopup />
   </head>
   <body class={`flex flex-col overflow-x-hidden ${className}`}>

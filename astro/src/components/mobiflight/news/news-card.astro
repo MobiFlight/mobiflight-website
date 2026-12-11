@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/starwind/button"
 import LinkWrap from "@/components/mobiflight/link-wrap.astro"
 import { isCurrentNewsItem } from "@/lib/news"
+import { relFor } from "@/lib/links"
 
 export interface NewsItem {
   date: string
@@ -36,6 +37,8 @@ interface Props {
 const { item, baseUrl } = Astro.props
 // shown from `date` until `expires`; news.astro checks again in the browser
 const current = isCurrentNewsItem(item)
+// partner deals carry a referral code and must be marked as sponsored
+const rel = relFor(item.action?.url)
 ---
 
 <Card
@@ -49,7 +52,7 @@ const current = isCurrentNewsItem(item)
   </CardHeader>
   <CardContent class="flex flex-col gap-4">
     { item.media && (
-      <LinkWrap link={item.action?.url}>
+      <LinkWrap link={item.action?.url} rel={rel}>
         <img class="w-full object-cover h-80" src={`${baseUrl ?? ""}${item.media.src}`} alt={item.media.alt} />
       </LinkWrap>
     )}
@@ -57,7 +60,7 @@ const current = isCurrentNewsItem(item)
       {item.content.map((line) => <p>{line}</p>)}
     </CardDescription>
     {item.action && (
-      <Button href={item.action.url} variant="primary">
+      <Button href={item.action.url} rel={rel} variant="primary">
         {item.action.title}
       </Button>
     )}

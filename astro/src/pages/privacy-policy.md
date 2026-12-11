@@ -1,6 +1,7 @@
 ---
 layout: "@/layouts/default-md.astro"
 title: "MobiFlight - Privacy Policy"
+description: "How mobiflight.com handles your data: cookies, Google Analytics, the MailerLite newsletter and your rights under the GDPR."
 ---
 # Privacy Policy
 
@@ -125,7 +126,7 @@ transmitted to and stored on MailerLite's servers.
 
 ### 8.1 Sign-up Form
 
-On our [newsletter page](/newsletter), the sign-up form loads a script from MailerLite
+On our [newsletter page](/newsletter/), the sign-up form loads a script from MailerLite
 that is needed to submit your subscription. MailerLite also counts how often the form is
 displayed. For this, your browser connects to MailerLite's servers, which receive your IP
 address and technical information about your browser.

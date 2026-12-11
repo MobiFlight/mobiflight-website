@@ -53,7 +53,7 @@ export const config: CookieConsentConfig = {
           acceptAllBtn: "Accept all",
           acceptNecessaryBtn: "Reject all",
           showPreferencesBtn: "Manage preferences",
-          footer: '<a href="/privacy-policy">Privacy Policy</a> · <a href="/imprint">Imprint</a>',
+          footer: '<a href="/privacy-policy/">Privacy Policy</a> · <a href="/imprint/">Imprint</a>',
         },
         preferencesModal: {
           title: "Cookie preferences",
@@ -64,7 +64,7 @@ export const config: CookieConsentConfig = {
           sections: [
             {
               description:
-                'Choose which cookies you allow. You can change these settings at any time. More details in our <a href="/privacy-policy">Privacy Policy</a>.',
+                'Choose which cookies you allow. You can change these settings at any time. More details in our <a href="/privacy-policy/">Privacy Policy</a>.',
             },
             {
               title: "Strictly necessary",
@@ -96,7 +96,7 @@ export const config: CookieConsentConfig = {
           acceptAllBtn: "Alle akzeptieren",
           acceptNecessaryBtn: "Alle ablehnen",
           showPreferencesBtn: "Einstellungen verwalten",
-          footer: '<a href="/privacy-policy">Datenschutzerklärung</a> · <a href="/imprint">Impressum</a>',
+          footer: '<a href="/privacy-policy/">Datenschutzerklärung</a> · <a href="/imprint/">Impressum</a>',
         },
         preferencesModal: {
           title: "Cookie-Einstellungen",
@@ -107,7 +107,7 @@ export const config: CookieConsentConfig = {
           sections: [
             {
               description:
-                'Wähle aus, welche Cookies du erlaubst. Du kannst diese Einstellungen jederzeit ändern. Mehr dazu in unserer <a href="/privacy-policy">Datenschutzerklärung</a>.',
+                'Wähle aus, welche Cookies du erlaubst. Du kannst diese Einstellungen jederzeit ändern. Mehr dazu in unserer <a href="/privacy-policy/">Datenschutzerklärung</a>.',
             },
             {
               title: "Unbedingt erforderlich",
@@ -139,7 +139,7 @@ export const config: CookieConsentConfig = {
           acceptAllBtn: "Aceptar todas",
           acceptNecessaryBtn: "Rechazar todas",
           showPreferencesBtn: "Gestionar preferencias",
-          footer: '<a href="/privacy-policy">Política de privacidad</a> · <a href="/imprint">Aviso legal</a>',
+          footer: '<a href="/privacy-policy/">Política de privacidad</a> · <a href="/imprint/">Aviso legal</a>',
         },
         preferencesModal: {
           title: "Preferencias de cookies",
@@ -150,7 +150,7 @@ export const config: CookieConsentConfig = {
           sections: [
             {
               description:
-                'Elige qué cookies permites. Puedes cambiar esta configuración en cualquier momento. Más información en nuestra <a href="/privacy-policy">Política de privacidad</a>.',
+                'Elige qué cookies permites. Puedes cambiar esta configuración en cualquier momento. Más información en nuestra <a href="/privacy-policy/">Política de privacidad</a>.',
             },
             {
               title: "Estrictamente necesarias",
