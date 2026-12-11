@@ -36,6 +36,12 @@
       "version": "2.1.1",
       "framework": "astro",
       "registry": "default"
+    },
+    {
+      "name": "accordion",
+      "version": "2.1.1",
+      "framework": "astro",
+      "registry": "default"
     }
   ],
   "tailwind": {
