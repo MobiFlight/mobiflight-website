@@ -1,0 +1,146 @@
+---
+import Default from "@/layouts/default.astro"
+import Hero from "@/components/mobiflight/hero.astro"
+import Container from "@/components/mobiflight/container.astro"
+import IconDocs from "@/components/mobiflight/icons/icon-docs.astro"
+import IconDiscord from "@/components/mobiflight/icons/icon-discord.astro"
+
+const heroImage = "https://shop.mobiflight.com/wp-content/uploads/2026/02/homepage-mcp.jpg"
+const docs = "https://docs.mobiflight.com"
+const discordUrl = "https://mobiflight.com/discord"
+const hubhopUrl = "https://hubhop.mobiflight.com"
+const partnerProductsUrl = "https://shop.mobiflight.com/partner-products"
+
+// Where to go, by the situation the visitor is in. Links point to stable entry points only.
+const situations = [
+  {
+    title: "Installing and getting started",
+    text: "New to MobiFlight? Install it and set up your first switch and LED step by step.",
+    links: [
+      { text: "Getting started guide", href: `${docs}/getting-started/` },
+      { text: "Download MobiFlight", href: "/download/" },
+    ],
+  },
+  {
+    title: "My hardware",
+    text: "Connect and set up boards, game controllers such as joysticks and throttles, and MIDI devices, or get ready-made panels and controllers from our partners.",
+    links: [
+      { text: "Partner products", href: partnerProductsUrl },
+      { text: "Boards", href: `${docs}/boards/` },
+      { text: "Game controllers", href: `${docs}/game-controllers/` },
+      { text: "MIDI devices", href: `${docs}/midi-devices/` },
+    ],
+  },
+  {
+    title: "Setting up my configuration",
+    text: "Make inputs and outputs do what you want: actions, variables, modifiers and preconditions.",
+    links: [{ text: "Features in the docs", href: `${docs}/features/` }],
+  },
+  {
+    title: "A profile or preset for my aircraft",
+    text: "Others may already have done the work. Find presets and complete profiles for your aircraft.",
+    links: [
+      { text: "Search HubHop", href: hubhopUrl },
+      { text: "Using community profiles", href: `${docs}/guides/using-community-profiles/` },
+    ],
+  },
+  {
+    title: "Something doesn't work as expected",
+    text: "Check the troubleshooting guide first. If you're still stuck, ask the community.",
+    links: [
+      { text: "Troubleshooting", href: `${docs}/troubleshooting/` },
+      { text: "Ask on Discord", href: discordUrl },
+    ],
+  },
+  {
+    title: "I found a bug",
+    text: "Tell us what happened and how to reproduce it, so we can fix it.",
+    links: [{ text: "Report it on GitHub", href: "https://github.com/MobiFlight/MobiFlight-Connector/issues" }],
+  },
+]
+
+// The places where help lives, and what you find there
+const resources = [
+  {
+    title: "Documentation",
+    text: "The MobiFlight documentation has guides from your first switch to complex cockpit logic, a reference for every supported device and feature, and troubleshooting for common problems.",
+    link: { text: "Browse the documentation", href: docs },
+  },
+  {
+    title: "Discord community",
+    text: "Our Discord is where cockpit builders and the MobiFlight team meet. Ask questions, share your build and get answers from people who have solved the same problem.",
+    link: { text: "Join our Discord", href: discordUrl },
+  },
+  {
+    title: "HubHop",
+    text: "HubHop is the community catalog of MobiFlight presets and profiles for default and add-on aircraft in Microsoft Flight Simulator and X-Plane, so you don't have to start from scratch.",
+    link: { text: "Visit HubHop", href: hubhopUrl },
+  },
+]
+---
+
+<Default
+  title="MobiFlight Support — Documentation, Discord Community and HubHop"
+  description="Stuck with MobiFlight? Find the right help for your problem: the MobiFlight documentation, our Discord community, presets and profiles on HubHop, partner hardware and bug reports on GitHub."
+>
+  <Hero
+    headline="Stuck? We're here to help."
+    tagline="Find answers in our documentation, ask the community on Discord, or get a ready-made setup for your aircraft on HubHop."
+    ctas={[
+      { icon: IconDiscord, text: "Ask on Discord", link: discordUrl, variant: "primary" },
+      { icon: IconDocs, text: "Browse the docs", link: docs, variant: "outline" },
+    ]}
+    imageSrc={heroImage}
+  />
+
+  <!-- Help by situation -->
+  <Container>
+    <section class="py-8">
+      <h2 class="text-3xl font-bold mb-2">What do you need help with?</h2>
+      <p class="text-lg text-muted-foreground mb-6">Pick the situation that fits, and we'll point you to the right place.</p>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          situations.map((situation) => (
+            <div class="border rounded-lg p-5 flex flex-col gap-2">
+              <h3 class="text-lg font-semibold">{situation.title}</h3>
+              <p class="text-muted-foreground">{situation.text}</p>
+              <p class="flex flex-wrap gap-x-4 gap-y-1">
+                {situation.links.map((link) => (
+                  <a href={link.href} class="text-primary font-semibold underline">
+                    {link.text} &rarr;
+                  </a>
+                ))}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </Container>
+
+  <!-- The places where help lives -->
+  {
+    resources.map((resource) => (
+      <Container>
+        <section class="py-8 border-t">
+          <h2 class="text-3xl font-bold mb-2">{resource.title}</h2>
+          <p class="text-lg mb-4 max-w-3xl">{resource.text}</p>
+          <a href={resource.link.href} class="text-primary font-semibold underline">
+            {resource.link.text} &rarr;
+          </a>
+        </section>
+      </Container>
+    ))
+  }
+
+  <!-- Professional services -->
+  <Container>
+    <section class="py-8 border-t">
+      <h2 class="text-3xl font-bold mb-2">Working on a bigger project?</h2>
+      <p class="text-lg mb-4 max-w-3xl">
+        From hardware integration to simulator tuning, the MobiFlight team also offers professional services.
+      </p>
+      <a href="/services/" class="text-primary font-semibold underline">Professional services &rarr;</a>
+    </section>
+  </Container>
+</Default>
